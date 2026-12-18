@@ -4,71 +4,70 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>גלגל המטלות המשפחתי</title>
-<meta name="claude:search" content="משחק מטלות בית לילדים: מסובבים גלגל מזל שמגריל סוג סיבוב – משימה אישית, משימת צוות, חונך ומתלמד, גמד סודי או כוכבים כפולים – והאפליקציה מחלקת לכל ילד משימה שמתאימה לגילו. הכוכבים נאספים לצנצנת אוצר משפחתית משותפת שפותחת פרס. עיצוב צבעוני ושמח, בעברית, עם טיימר, קונפטי ומסך הגדרות לעריכת ילדים ומטלות.">
+<meta name="claude:search" content="משחק מטלות בית לילדים: מסובבים גלגל מזל שמגריל סוג סיבוב – משימה אישית, משימת צוות, חונך ומתלמד, גמד סודי או כוכבים כפולים – וכל ילד מקבל משימה לפי גילו. הכוכבים מגדלים דרקון משפחתי, פוגעים במפלצת הבלגן, פותחים הישגים וקונים פרסים בחנות שכולם צריכים להסכים עליהם. עיצוב צבעוני ושמח בעברית, עם טיימר, קונפטי והוספת מטלות.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#FFF6E0,#1B1638);--card:light-dark(#ffffff,#2A2350);--ink:light-dark(#2B2250,#F6F1FF);--mut:light-dark(#6B6290,#B9B0DA);--line:light-dark(#F0E3C2,#3B3270);--pri:#6C4BFF;--acc:#FF5FA2;--sun:#FFB020;--ok:#18B67A}
+:root{color-scheme:light dark;--bg:light-dark(#FFF6E0,#1B1638);--card:light-dark(#ffffff,#2A2350);--ink:light-dark(#2B2250,#F6F1FF);--mut:light-dark(#6B6290,#B9B0DA);--line:light-dark(#F0E3C2,#3B3270);--pri:#6C4BFF;--acc:#FF5FA2;--sun:#FFB020;--ok:#18B67A;--bad:#E5484D}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
-button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;font-weight:700}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;font-weight:700;color:inherit}
+button:disabled{opacity:.5;cursor:default}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-input,select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
-.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+input,select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
 .card{background:var(--card);border-radius:22px;padding:16px;box-shadow:0 4px 0 var(--line)}
-h1,h2,h3{margin:0;line-height:1.1}
+h1,h2,h3{margin:0;line-height:1.1}.muted{color:var(--mut);font-size:14px}
+.primary{background:var(--pri);color:#fff}.danger{background:var(--bad);color:#fff}.soft{background:var(--bg);border:2px solid var(--line)}
+.bar{height:16px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--acc));border-radius:99px;transition:width .8s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{background:var(--pri);color:#fff;padding:14px 0 18px}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header h1{font-size:clamp(26px,6vw,40px);font-weight:900}
-nav{display:flex;gap:6px;background:#ffffff26;padding:4px;border-radius:16px}
-nav button{background:transparent;color:#fff}
+header{background:var(--pri);color:#fff;padding:12px 0 14px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header h1{font-size:clamp(24px,6vw,38px);font-weight:900}
+nav{display:flex;gap:4px;background:#ffffff26;padding:4px;border-radius:16px;flex-wrap:wrap}
+nav button{background:transparent;color:#fff;padding:8px 12px}
 nav button[aria-pressed=true]{background:#fff;color:var(--pri)}
+#soundBtn{background:#ffffff26;color:#fff;padding:8px 12px}
+@media(max-width:520px){nav{width:100%}nav button{flex:1 1 auto;padding:8px 6px;font-size:14px}}
 </style>
 <header><div class="wrap">
   <h1>🎡 גלגל המטלות</h1>
-  <nav><button id="tabGame" aria-pressed="true">משחק</button><button id="tabSet" aria-pressed="false">הגדרות</button></nav>
+  <nav><button data-tab="game" aria-pressed="true">🎡 משחק</button><button data-tab="adv" aria-pressed="false">🐉 הרפתקה</button><button data-tab="shop" aria-pressed="false">🎁 פרסים</button><button data-tab="settings" aria-pressed="false">⚙️</button><button id="soundBtn" aria-label="צליל">🔊</button></nav>
 </div></header>
 
 <main id="game" class="wrap">
 <style>
-.jar{margin-top:16px;display:flex;gap:14px;align-items:center}
-.jar .pot{font-size:44px}
-.jar .info{flex:1}
-.bar{height:18px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--acc));border-radius:99px;transition:width .8s}
-.jar small{color:var(--mut)}
-.unlock{margin-top:10px;background:var(--ok);color:#fff;padding:12px;border-radius:16px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.unlock button{background:#fff;color:var(--ok)}
+.strip{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.strip .card{display:flex;gap:10px;align-items:center;padding:12px;cursor:pointer}
+.strip .ic{font-size:36px;line-height:1}
+.strip b{font-size:20px;display:block;line-height:1.1}
+.strip small{color:var(--mut);font-size:13px}
 .kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;margin-top:14px}
 .kid{background:var(--card);border-radius:20px;padding:12px 8px;text-align:center;border-bottom:6px solid var(--c);position:relative}
-.kid .av{font-size:40px;line-height:1.1}
-.kid b{display:block;font-size:17px}
-.kid small{color:var(--mut)}
+.kid .av{font-size:40px;line-height:1.1}.kid b{display:block;font-size:17px}.kid small{color:var(--mut)}
 .crown{position:absolute;top:-10px;inset-inline-start:8px;font-size:24px}
 </style>
-<section class="card jar" id="jarBox"></section>
+<section class="strip" id="strip"></section>
 <section class="kids" id="kidsRow"></section>
 
 <style>
 .stage{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
-@media(min-width:760px){.stage{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+@media(min-width:780px){.stage{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
 .wheelBox{text-align:center;padding:20px 16px}
 .wheelWrap{position:relative;width:min(320px,80vw);aspect-ratio:1;margin:0 auto 14px}
 .wheelWrap svg{width:100%;height:100%;transition:transform 4.2s cubic-bezier(.12,.75,.12,1);filter:drop-shadow(0 6px 0 #0002)}
-.pointer{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:40px;z-index:2;filter:drop-shadow(0 2px 0 #0003)}
+.pointer{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:40px;z-index:2}
 .hub{position:absolute;inset:38%;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:30px;box-shadow:0 0 0 6px var(--sun)}
 .spin{background:var(--acc);color:#fff;font-size:22px;padding:14px 34px;border-radius:99px;box-shadow:0 5px 0 #c23a78}
 .spin:active{transform:translateY(3px);box-shadow:0 2px 0 #c23a78}
-.spin:disabled{opacity:.5;cursor:default}
 .manual{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
-.manual button{background:var(--bg);color:var(--ink);font-size:14px;padding:6px 10px;min-height:40px;border:2px solid var(--line)}
-.muted{color:var(--mut);font-size:14px}
+.manual button{font-size:14px;padding:6px 10px;min-height:40px}
+.addBig{margin-top:14px;width:100%;background:var(--ok);color:#fff;font-size:18px}
 </style>
 <div class="stage">
 <section class="card wheelBox">
@@ -76,107 +75,143 @@ nav button[aria-pressed=true]{background:#fff;color:var(--pri)}
   <button class="spin" id="spinBtn">סובבו את הגלגל!</button>
   <p class="muted" style="margin:10px 0 0">או בחירה ידנית של סוג הסיבוב:</p>
   <div class="manual" id="manual"></div>
+  <button class="addBig" data-add="1">➕ הוספת מטלה חדשה</button>
 </section>
 
 <style>
-.round h2{font-size:26px}
-.round .sub{color:var(--mut);margin:4px 0 12px}
+.round h2{font-size:26px}.round .sub{color:var(--mut);margin:4px 0 12px}
 .timer{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.timer .t{font-size:34px;font-weight:900;font-variant-numeric:tabular-nums}
-.timer .late{color:#E5484D}
-.timer button{background:var(--pri);color:#fff}
-.item{border:3px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px;display:flex;gap:12px;align-items:center}
+.timer .t{font-size:34px;font-weight:900;font-variant-numeric:tabular-nums}.timer .late{color:var(--bad)}
+.item{border:3px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .item.done{border-color:var(--ok);background:light-dark(#E9FBF3,#173B33)}
 .item .who{display:flex;flex-direction:column;align-items:center;min-width:64px}
-.item .who span{font-size:30px;line-height:1.1}
-.item .who small{font-weight:700;font-size:13px}
-.item .what{flex:1}
-.item .what b{display:block;font-size:18px}
-.item .what small{color:var(--mut);display:block}
+.item .who span{font-size:30px;line-height:1.1}.item .who small{font-weight:700;font-size:13px}
+.item .what{flex:1 1 150px}.item .what b{display:block;font-size:18px}.item .what small{color:var(--mut);display:block}
+.item .acts{display:flex;gap:6px}
 .item .go{background:var(--ok);color:#fff}
 .item.done .go{background:transparent;color:var(--ok);border:2px solid var(--ok)}
-.secret{background:repeating-linear-gradient(45deg,#A66BFF,#A66BFF 10px,#9257f5 10px,#9257f5 20px);color:#fff;border-radius:12px;padding:10px;text-align:center;width:100%}
+.item .swap{padding:6px 10px}
+.secret{background:repeating-linear-gradient(45deg,#A66BFF,#A66BFF 10px,#9257f5 10px,#9257f5 20px);color:#fff;border-radius:12px;padding:10px;flex:1}
 .cap{background:light-dark(#FFF1CC,#3D3320);border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:15px}
 .helps{margin-top:6px;border-top:2px dashed var(--line);padding-top:10px}
-.helps div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.helps button{background:var(--bg);color:var(--ink);border:2px solid var(--line);font-size:14px}
+.helps div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.helps button{font-size:14px}
 .five{width:100%;margin-top:10px;background:linear-gradient(90deg,var(--sun),var(--acc));color:#fff;font-size:22px;padding:16px;animation:pulse 1s infinite alternate}
 @keyframes pulse{to{transform:scale(1.03)}}
 .cancel{background:transparent;color:var(--mut);font-size:14px;text-decoration:underline}
-.empty{text-align:center;padding:30px 10px}
-.empty .big{font-size:60px}
+.empty{text-align:center;padding:24px 10px}.empty .big{font-size:60px}
 </style>
 <section class="card round" id="roundBox"></section>
 </div>
 
 <style>
-.tips{margin:16px 0 30px}
-.tips summary{font-weight:700;font-size:18px;cursor:pointer;min-height:44px;display:flex;align-items:center}
-.tips ul{margin:8px 0 0;padding-inline-start:20px}
-.tips li{margin-bottom:6px}
-.log{margin-top:10px;font-size:14px;color:var(--mut)}
+.tips{margin:16px 0 30px}.tips summary{font-weight:700;font-size:18px;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.tips ul{margin:8px 0 0;padding-inline-start:20px}.tips li{margin-bottom:6px}.log{margin-top:10px;font-size:14px;color:var(--mut)}
 </style>
 <details class="card tips">
   <summary>💡 חוקי הזהב של הצוות</summary>
   <ul>
-    <li><b>צנצנת אחת לכולם</b> – כל הכוכבים של כולם נכנסים לאותה צנצנת. אין מנצח ומפסיד, או שכולם מנצחים או שאף אחד.</li>
-    <li><b>קפטן מתחלף</b> – בכל סיבוב מישהו אחר הוא הקפטן. הוא מעודד, בודק שכולם סיימו ומכריז על כיף משולש. גם הקטן יכול להיות קפטן!</li>
-    <li><b>נגד השעון, לא אחד נגד השני</b> – מסיימים את כל המשימות לפני שהזמן נגמר? כולם מקבלים בונוס.</li>
-    <li><b>כוכב עזרה</b> – מי שעוזר לאח או לאחות במשימה מקבל כוכב נוסף. עזרה שווה נקודות!</li>
-    <li><b>חונך ומתלמד</b> – הגדול מלמד את הקטן איך עושים, צעד אחר צעד, והם עושים ביחד.</li>
-    <li><b>גמד סודי</b> – כל אחד מקבל בסוד אח או אחות לפנק במשהו קטן. בסוף חושפים מי היה הגמד של מי.</li>
-    <li><b>כיף משולש</b> – סיבוב נגמר רק כשכולם עושים כיף ביחד.</li>
+    <li><b>קופה אחת לכולם</b> – כל הכוכבים נכנסים לאותה קופה. או שכולם מנצחים, או שאף אחד.</li>
+    <li><b>קפטן מתחלף</b> – בכל סיבוב מישהו אחר הוא הקפטן. גם הקטן יכול להיות קפטן!</li>
+    <li><b>נגד השעון, לא אחד נגד השני</b> – מסיימים לפני הזמן? כולם מקבלים בונוס.</li>
+    <li><b>כוכב עזרה</b> – מי שעוזר לאח או לאחות מקבל כוכב נוסף.</li>
+    <li><b>ג׳וקר החלפה</b> – כל ילד יכול להחליף משימה אחת בכל סיבוב.</li>
+    <li><b>הדרקון המשפחתי</b> – כל כוכב מגדל אותו. אם לא עושים מטלות כמה ימים, הוא נהיה רעב.</li>
+    <li><b>מפלצת הבלגן</b> – כל משימה פוגעת בה. מנצחים אותה ביחד ומקבלים אוצר.</li>
+    <li><b>חנות הפרסים</b> – קונים פרס רק כשכולם מסכימים עליו.</li>
   </ul>
   <div class="log" id="logBox"></div>
 </details>
 </main>
 
+<main id="adv" class="wrap" hidden>
+<style>
+.advg{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
+@media(min-width:780px){.advg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.pet,.boss{text-align:center;position:relative;overflow:hidden}
+.pet{background:linear-gradient(180deg,light-dark(#E7F8FF,#1E2E55),var(--card))}
+.boss{background:linear-gradient(180deg,light-dark(#FFE7EC,#4A1F3A),var(--card))}
+.pet .em,.boss .em{font-size:96px;line-height:1.1;display:inline-block}
+.pet .em{animation:bob 2s ease-in-out infinite}.boss .em{animation:shake 3s infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes shake{0%,90%,100%{transform:none}93%{transform:rotate(-8deg)}96%{transform:rotate(8deg)}}
+.pet h2,.boss h2{font-size:26px}
+.hp{height:20px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+.hp i{display:block;height:100%;background:linear-gradient(90deg,#ff3b5c,#ff8a3d);transition:width .8s}
+.heart{position:absolute;font-size:28px;animation:up 1.2s forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-120px);opacity:0}}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}
+.badge{border:2px solid var(--line);border-radius:16px;padding:10px;text-align:center}
+.badge .e{font-size:34px}.badge b{display:block;font-size:15px}.badge small{color:var(--mut);font-size:13px}
+.badge.off{opacity:.4;filter:grayscale(1)}
+.evo{display:flex;justify-content:center;gap:6px;font-size:24px;margin-top:6px;flex-wrap:wrap}.evo span.off{opacity:.25;filter:grayscale(1)}
+</style>
+<div class="advg">
+  <section class="card pet" id="petBox"></section>
+  <section class="card boss" id="bossBox"></section>
+</div>
+<section class="card" style="margin:16px 0 30px"><h2>🏅 הישגים של הצוות</h2><div class="badges" id="badgeBox"></div></section>
+</main>
+
+<main id="shop" class="wrap" hidden>
+<style>
+.bal{margin-top:16px;display:flex;align-items:center;gap:14px;background:var(--sun);color:#3A2600}
+.bal .ic{font-size:50px}.bal b{font-size:40px;line-height:1}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+.prize{text-align:center;display:flex;flex-direction:column;gap:6px;border:3px solid transparent}
+.prize.tgt{border-color:var(--sun)}
+.prize .e{font-size:50px;line-height:1.1}.prize b{font-size:18px}
+.prize .cost{font-weight:900;color:var(--acc);font-size:18px}
+.prize .row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.prize .row button{font-size:14px;padding:6px 10px}
+.vote{background:light-dark(#F3EEFF,#352C66);border-radius:14px;padding:8px}
+.vote .row button[aria-pressed=true]{background:var(--ok);color:#fff;border-color:var(--ok)}
+.redeemed{margin:16px 0 30px}
+</style>
+<section class="card bal"><div class="ic">⭐</div><div><b id="balNum">0</b><div>כוכבים בקופה המשפחתית</div></div></section>
+<p class="muted">קונים פרס רק כשכל הילדים מסכימים. לוחצים "בוחרים בזה", וכל אחד לוחץ "מסכים". 🎯 מסמן את המטרה שמופיעה במסך המשחק.</p>
+<section class="items" id="shopBox"></section>
+<section class="card redeemed"><h2>🎉 פרסים שכבר מימשנו</h2><div id="redeemBox" class="muted" style="margin-top:8px"></div></section>
+</main>
+
 <main id="settings" class="wrap" hidden>
 <style>
-#settings section{margin-top:16px}
-#settings h2{font-size:22px;margin-bottom:10px}
-.krow{display:grid;grid-template-columns:70px minmax(0,1fr) 80px 90px;gap:8px;margin-bottom:8px;align-items:center}
-.krow input[type=text]:first-child{text-align:center;font-size:24px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
-.row label{display:flex;flex-direction:column;font-size:14px;color:var(--mut);gap:2px}
+#settings section{margin-top:16px}#settings h2{font-size:22px;margin-bottom:10px}
+.krow{display:grid;grid-template-columns:64px minmax(0,1fr) 74px 80px;gap:8px;margin-bottom:8px;align-items:center}
+.krow input:first-child{text-align:center;font-size:24px}
+.frow{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:8px}
+.frow label{display:flex;flex-direction:column;font-size:14px;color:var(--mut);gap:2px;flex:1 1 160px}
 .chlist{list-style:none;padding:0;margin:0 0 12px}
-.chlist li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.chlist li{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}
 .chlist li span{flex:1}
-.chlist button{background:transparent;color:#E5484D;min-height:36px;padding:4px 10px}
+.chlist button{background:transparent;min-height:40px;padding:4px 8px}
+.chlist .del{color:var(--bad)}
 .lv{font-size:13px;padding:2px 8px;border-radius:99px;color:#fff;white-space:nowrap}
-.addf{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px}
-.addf .full{grid-column:1/-1}
-.primary{background:var(--pri);color:#fff}
-.danger{background:#E5484D;color:#fff}
 </style>
 <section class="card"><h2>👨‍👩‍👧‍👦 הילדים</h2><div id="kidsEdit"></div><p class="muted">רמת המשימות נקבעת לפי הגיל: 3+ קל, 7+ בינוני, 10+ מאתגר.</p></section>
-<section class="card"><h2>🏺 צנצנת האוצר</h2>
-  <div class="row"><label>כמה כוכבים צריך<input id="goalIn" type="number" min="5" max="500"></label><label style="flex:1">מה הפרס המשפחתי<input id="rewardIn" type="text"></label></div>
-</section>
-<section class="card"><h2>🧽 משימות אישיות</h2><ul class="chlist" id="choreList"></ul>
-  <form class="addf" id="choreForm"><input id="chEmoji" type="text" value="✨" aria-label="אימוג׳י"><input id="chText" type="text" placeholder="משימה חדשה, למשל: לסדר את הארון" required>
-  <div class="row full"><label>רמה<select id="chLevel"><option value="1">קל (3+)</option><option value="2">בינוני (7+)</option><option value="3">מאתגר (10+)</option></select></label><label>דקות<input id="chMins" type="number" min="1" max="60" value="5" style="width:80px"></label><button class="primary" style="align-self:end">הוספה</button></div></form>
-</section>
-<section class="card"><h2>🤝 משימות צוות</h2><ul class="chlist" id="teamList"></ul>
-  <form class="addf" id="teamForm"><input id="tmEmoji" type="text" value="🚀" aria-label="אימוג׳י"><input id="tmTitle" type="text" placeholder="שם המבצע" required>
-  <input class="full" id="tmR3" type="text" placeholder="תפקיד לגדול (10+)" required>
-  <input class="full" id="tmR2" type="text" placeholder="תפקיד לאמצעי (7+)" required>
-  <input class="full" id="tmR1" type="text" placeholder="תפקיד לקטן (3+)" required>
-  <div class="row full"><label>דקות<input id="tmMins" type="number" min="1" max="60" value="8" style="width:80px"></label><button class="primary" style="align-self:end">הוספה</button></div></form>
-</section>
-<section class="card" style="margin-bottom:30px"><h2>⚙️ איפוס</h2><p class="muted">מאפס כוכבים, צנצנת ויומן (המשימות והשמות נשמרים).</p><button class="danger" id="resetBtn">איפוס כוכבים</button></section>
+<section class="card"><h2>🐉 הדרקון</h2><div class="frow"><label>שם הדרקון המשפחתי<input id="petName" type="text"></label></div></section>
+<section class="card"><h2>🧽 משימות אישיות</h2><button class="primary" data-add="solo">➕ הוספת משימה</button><ul class="chlist" id="choreList"></ul></section>
+<section class="card"><h2>🤝 מבצעי צוות</h2><button class="primary" data-add="team">➕ הוספת מבצע צוות</button><ul class="chlist" id="teamList"></ul></section>
+<section class="card"><h2>🎁 פרסים בחנות</h2>
+  <form id="prizeForm" class="frow"><label style="flex:0 0 70px">אימוג׳י<input id="pzE" type="text" value="🎈"></label><label>שם הפרס<input id="pzN" type="text" placeholder="למשל: ללכת לבריכה" required></label><label style="flex:0 0 100px">מחיר ⭐<input id="pzC" type="number" min="1" value="25"></label><button class="primary">הוספה</button></form>
+  <ul class="chlist" id="prizeList"></ul></section>
+<section class="card" style="margin-bottom:30px"><h2>⚙️ איפוס</h2><p class="muted">מאפס כוכבים, קופה, דרקון, מפלצת, הישגים ויומן. המשימות, הפרסים והשמות נשמרים.</p><button class="danger" id="resetBtn">איפוס התקדמות</button></section>
 </main>
 
 <style>
 #fx{position:fixed;inset:0;pointer-events:none;z-index:50}
-.modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:40;padding:16px}
+.modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:40;padding:16px;overflow:auto}
 .modal[hidden]{display:none}
-.modal .card{max-width:420px;width:100%;text-align:center;animation:pop .4s}
+.modal>.card{max-width:460px;width:100%;text-align:center;animation:pop .35s;margin:auto}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 .modal .big{font-size:70px}
-.modal ul{list-style:none;padding:0;text-align:start}
-.modal li{padding:6px 0;border-bottom:1px solid var(--line)}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:60;font-weight:700;transition:opacity .3s}
+.modal ul{list-style:none;padding:0;text-align:start}.modal li{padding:6px 0;border-bottom:1px solid var(--line)}
+.qa{display:flex;flex-direction:column;gap:10px;text-align:start;margin-top:12px}
+.seg{display:flex;gap:6px}.seg button{flex:1}
+.seg button[aria-pressed=true],.lvs button[aria-pressed=true]{background:var(--pri);color:#fff;border-color:var(--pri)}
+.emos{display:flex;flex-wrap:wrap;gap:4px}.emos button{font-size:22px;padding:4px;min-width:44px;background:var(--bg)}
+.lvs{display:flex;flex-direction:column;gap:6px}.lvs button{text-align:start}
+.qa label{font-size:14px;color:var(--mut);display:flex;flex-direction:column;gap:2px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:60;font-weight:700;transition:opacity .3s;pointer-events:none;text-align:center;max-width:90vw}
 </style>
 <div class="modal" id="modal" hidden><div class="card" id="modalCard"></div></div>
 <div class="toast" id="toast" style="opacity:0"></div>
@@ -185,21 +220,24 @@ nav button[aria-pressed=true]{background:#fff;color:var(--pri)}
 <script>
 {
 const KEY='choreWheel.v1';
-const LV={1:{name:'קל',c:'#18B67A'},2:{name:'בינוני',c:'#FFA620'},3:{name:'מאתגר',c:'#E5484D'}};
+const LV={1:{name:'קל',c:'#18B67A',dot:'🟢'},2:{name:'בינוני',c:'#FFA620',dot:'🟡'},3:{name:'מאתגר',c:'#E5484D',dot:'🔴'}};
 const lvlOf=a=>a>=10?3:a>=7?2:1;
 const G=(k,m,f)=>k.gender==='f'?f:m;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 let uid=Date.now();const nid=()=>'x'+(uid++).toString(36);
+const dayStr=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const daysBetween=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
 
 const C=(emoji,text,level,mins)=>({id:nid(),emoji,text,level,mins});
 const T=(emoji,title,mins,r3,r2,r1)=>({id:nid(),emoji,title,mins,roles:{3:r3,2:r2,1:r1}});
+const P=(e,n,c)=>({id:nid(),e,n,c});
 const DEFAULT={
   kids:[
     {id:'k1',name:'הבכור',age:10,gender:'m',emoji:'🦁',color:'#4F8CFF',stars:0},
     {id:'k2',name:'האמצעית',age:7,gender:'f',emoji:'🦄',color:'#FF5FA2',stars:0},
     {id:'k3',name:'הקטן',age:3,gender:'m',emoji:'🐻',color:'#FFA620',stars:0}],
-  jar:0,goal:40,reward:'ערב סרט משפחתי עם פופקורן 🍿',
+  jar:0,xp:0,
   chores:[
     C('🧸','לאסוף את הצעצועים לסל',1,5),C('🧦','להכניס בגדים מלוכלכים לסל הכביסה',1,3),C('👟','להביא את כל הנעליים לפינת הנעליים',1,3),
     C('🛋️','לסדר את הכריות על הספה',1,3),C('🍽️','להביא את הצלחת שלי לכיור',1,2),C('🪴','להשקות עציץ עם כוס קטנה',1,3),
@@ -219,7 +257,11 @@ const DEFAULT={
     T('🛏️','מלון חמישה כוכבים',8,'לסדר את המיטה ולמתוח את הסדין','לסדר כריות ובובות יפה','לבדוק שאין כלום על הרצפה ולתת ציון בכוכבים'),
     T('🪴','גננים קטנים',5,'למלא כד מים ולהשקות עציצים גבוהים','לנגב אבק מעלים גדולים','להשקות עציצים נמוכים עם כוס'),
     T('🥗','שפים במטבח',10,'לחתוך ירקות (עם הורה)','לשטוף ירקות ולסדר בקערה','לערבב את הסלט עם כף גדולה')],
-  history:[],recent:[],buddyTurn:0,capTurn:0,lastTeam:null,round:null
+  shop:[P('🍦','גלידה לכולם',15),P('🎲','ערב משחקי קופסה',20),P('🍕','פיצה בשישי',30),P('🍿','ערב סרט משפחתי עם פופקורן',40),P('🏞️','טיול לפארק',60),P('🎢','יום כיף משפחתי',150)],
+  target:null,vote:null,redeemed:[],
+  pet:{name:'שוקי'},boss:{lvl:1,hp:40},badges:[],streak:{last:null,count:0},lastRound:null,
+  stats:{rounds:0,team:0,elf:0,buddy:0,clock:0,helps:0,boss:0,shop:0,swaps:0},
+  history:[],recent:[],buddyTurn:0,capTurn:0,lastTeam:null,round:null,sound:true
 };
 const SEG=[
   {key:'solo',short:'אישי',emoji:'🎯',color:'#4F8CFF',title:'כל אחד למשימה',sub:'כל אחד מקבל משימה שמתאימה בדיוק לגיל שלו'},
@@ -232,19 +274,42 @@ const ACTS={
   1:['לתת ל{n} חיבוק הפתעה גדול','להביא ל{n} את הנעליים','לצייר ל{n} ציור קטן','לסדר ל{n} את הבובות על המיטה'],
   2:['להכין ל{n} פתק עם מחמאה','לסדר ל{n} את הנעליים בכניסה','לקפל ל{n} את הפיג׳מה','לסדר ל{n} את הכרית והשמיכה'],
   3:['לסדר ל{n} את המיטה בלי שירגיש','להכין ל{n} כרטיס הפתעה','לעזור ל{n} במשימה הבאה שלו בלי שיבקש','להכין ל{n} כוס שוקו (עם הורה)']};
+const PET=[{at:0,e:'🥚',n:'ביצה מסתורית'},{at:25,e:'🦎',n:'לטאה קטנה'},{at:70,e:'🐊',n:'זוחל סקרן'},{at:150,e:'🐉',n:'דרקון צעיר'},{at:300,e:'🐲',n:'דרקון משפחתי'},{at:500,e:'👑',n:'דרקון אגדי'}];
+const MON=[{e:'🧦',n:'מפלצת הגרביים'},{e:'🦠',n:'יצור האבק'},{e:'🐙',n:'תמנון הכלים'},{e:'👾',n:'חייזר הפירורים'},{e:'🌪️',n:'סופת הצעצועים'},{e:'👹',n:'ענק הבלגן'}];
+const bossMax=l=>25+l*15;
+const BADGES=[
+  {id:'first',e:'🎉',n:'סיבוב ראשון',d:'סיימתם סיבוב',t:s=>s.stats.rounds>=1},
+  {id:'r10',e:'🥉',n:'10 סיבובים',d:'10 סיבובים בסך הכול',t:s=>s.stats.rounds>=10},
+  {id:'r30',e:'🥇',n:'30 סיבובים',d:'צוות מקצוען',t:s=>s.stats.rounds>=30},
+  {id:'team3',e:'🤝',n:'צוות מנצח',d:'3 משימות צוות',t:s=>s.stats.team>=3},
+  {id:'buddy3',e:'🧸',n:'חונכים מצטיינים',d:'3 סיבובי חונך',t:s=>s.stats.buddy>=3},
+  {id:'elf3',e:'🎁',n:'גמדים סודיים',d:'3 סיבובי גמד סודי',t:s=>s.stats.elf>=3},
+  {id:'clock5',e:'⏱️',n:'מהירי השעון',d:'5 ניצחונות על השעון',t:s=>s.stats.clock>=5},
+  {id:'help10',e:'💛',n:'לבבות זהב',d:'10 כוכבי עזרה',t:s=>s.stats.helps>=10},
+  {id:'streak3',e:'🔥',n:'שלושה ברצף',d:'3 ימים ברצף',t:s=>s.streak.count>=3},
+  {id:'streak7',e:'🌋',n:'שבוע ברצף',d:'7 ימים ברצף',t:s=>s.streak.count>=7},
+  {id:'boss1',e:'⚔️',n:'ציידי מפלצות',d:'ניצחתם מפלצת',t:s=>s.stats.boss>=1},
+  {id:'boss5',e:'🛡️',n:'גיבורי הבית',d:'5 מפלצות',t:s=>s.stats.boss>=5},
+  {id:'shop1',e:'🛍️',n:'פרס ראשון',d:'קניתם פרס ביחד',t:s=>s.stats.shop>=1},
+  {id:'pet3',e:'🐉',n:'מאלפי דרקונים',d:'הדרקון הגיע לשלב 4',t:s=>s.xp>=150},
+  {id:'xp500',e:'🌟',n:'אגדה משפחתית',d:'500 כוכבים בסך הכול',t:s=>s.xp>=500}];
 
 let S;
-try{const r=localStorage.getItem(KEY);S=r?Object.assign(structuredClone(DEFAULT),JSON.parse(r)):structuredClone(DEFAULT)}catch(e){S=structuredClone(DEFAULT)}
+try{const r=localStorage.getItem(KEY);S=r?JSON.parse(r):structuredClone(DEFAULT)}catch(e){S=structuredClone(DEFAULT)}
+/* migrate older saves */
+for(const k in DEFAULT)if(S[k]===undefined)S[k]=structuredClone(DEFAULT[k]);
+for(const k in DEFAULT.stats)if(S.stats[k]===undefined)S.stats[k]=0;
+if(S.goal&&S.reward){if(!S.shop.some(p=>p.n===S.reward))S.shop.push(P('🏆',S.reward,S.goal));delete S.goal;delete S.reward}
+if(!S.xp)S.xp=S.kids.reduce((a,k)=>a+k.stars,0);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 const kid=id=>S.kids.find(k=>k.id===id)||{name:'?',emoji:'❔',color:'#999'};
+const petStage=xp=>{let i=0;PET.forEach((p,j)=>{if(xp>=p.at)i=j});return i};
 
-/* ---------- sound ---------- */
+/* ---------- sound / fx ---------- */
 let ac;
-function beep(f=600,d=.08,type='triangle',v=.15){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function beep(f=600,d=.08,type='triangle',v=.15){if(!S.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 const tada=()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.25,'square',.08),i*120));
-
-/* ---------- confetti ---------- */
 const fx=$('fx'),cx=fx.getContext('2d');let parts=[],fxOn=false;
 function confetti(n=140){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -260,7 +325,9 @@ function tick(){
   if(parts.length)requestAnimationFrame(tick);else{fxOn=false;cx.clearRect(0,0,fx.width,fx.height)}
 }
 let toastT;
-function toast(msg){const t=$('toast');t.textContent=msg;t.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>t.style.opacity=0,2200)}
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>t.style.opacity=0,2400)}
+function showModal(html){$('modalCard').innerHTML=html;$('modal').hidden=false}
+const closeModal=()=>{$('modal').hidden=true};
 
 /* ---------- wheel ---------- */
 function buildWheel(){
@@ -274,7 +341,7 @@ function buildWheel(){
   h+=`<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="#FFB020" stroke-width="8"/>`;
   $('wheel').innerHTML=h;
   const seen=new Set();
-  $('manual').innerHTML=SEG.filter(s=>!seen.has(s.key)&&seen.add(s.key)).map(s=>`<button data-mode="${s.key}">${s.emoji} ${s.title}</button>`).join('');
+  $('manual').innerHTML=SEG.filter(s=>!seen.has(s.key)&&seen.add(s.key)).map(s=>`<button class="soft" data-mode="${s.key}">${s.emoji} ${s.title}</button>`).join('');
 }
 let rot=0,spinning=false;
 function spin(){
@@ -287,7 +354,7 @@ function spin(){
   setTimeout(()=>{spinning=false;startRound(SEG[i].key)},4300);
 }
 
-/* ---------- round generation ---------- */
+/* ---------- rounds ---------- */
 function pickChore(level,used){
   let pool=S.chores.filter(c=>c.level<=level&&!used.has(c.id));
   if(!pool.length)pool=S.chores.filter(c=>c.level<=level);
@@ -298,15 +365,16 @@ function pickChore(level,used){
   used.add(ch.id);S.recent=[ch.id,...S.recent.filter(x=>x!==ch.id)].slice(0,8);
   return ch;
 }
+const soloItem=(k,c)=>({kids:[k.id],emoji:c.emoji,text:c.text,stars:c.level,cid:c.id,swap:true});
 function startRound(mode){
   const kids=S.kids;
   if(kids.length<2&&mode!=='solo'&&mode!=='double')mode='solo';
   if(mode==='team'&&!S.team.length)mode='solo';
   const seg=SEG.find(s=>s.key===mode);
   const cap=kids[S.capTurn%kids.length];S.capTurn++;
-  const r={mode,title:seg.emoji+' '+seg.title,sub:seg.sub,items:[],minutes:3,startedAt:null,mult:1,bonus:0,capId:cap.id,helps:0};
+  const r={mode,title:seg.emoji+' '+seg.title,sub:seg.sub,items:[],minutes:3,startedAt:null,mult:1,bonus:0,capId:cap.id,helps:0,swapped:{}};
   const used=new Set();
-  const solo=k=>{const c=pickChore(lvlOf(k.age),used);r.items.push({kids:[k.id],emoji:c.emoji,text:c.text,stars:c.level});r.minutes=Math.max(r.minutes,c.mins)};
+  const solo=k=>{const c=pickChore(lvlOf(k.age),used);r.items.push(soloItem(k,c));r.minutes=Math.max(r.minutes,c.mins)};
   if(mode==='solo'||mode==='double'){kids.forEach(solo);if(mode==='double')r.mult=2}
   else if(mode==='team'){
     let pool=S.team.filter(t=>t.id!==S.lastTeam);if(!pool.length)pool=S.team;
@@ -318,8 +386,8 @@ function startRound(mode){
   else if(mode==='buddy'){
     const s=[...kids].sort((a,b)=>b.age-a.age),pairs=[];
     for(let i=0;i<s.length;i++)for(let j=i+1;j<s.length;j++)pairs.push([s[i],s[j]]);
-    const order=pairs.sort((a,b)=>(b[0].age-b[1].age)-(a[0].age-a[1].age));
-    const [big,small]=order[S.buddyTurn%order.length];S.buddyTurn++;
+    pairs.sort((a,b)=>(b[0].age-b[1].age)-(a[0].age-a[1].age));
+    const [big,small]=pairs[S.buddyTurn%pairs.length];S.buddyTurn++;
     const c=pickChore(lvlOf(big.age),used);
     r.items.push({kids:[big.id,small.id],emoji:c.emoji,text:'ביחד: '+c.text,note:`${big.name} ${G(big,'מלמד','מלמדת')} את ${small.name} – צעד אחר צעד, ונותנים ${G(small,'לו','לה')} לעשות לבד כמה שיותר`,stars:c.level+1});
     r.minutes=c.mins+2;
@@ -336,30 +404,42 @@ function startRound(mode){
   }
   r.items.forEach(it=>{it.done=false;it.shown=false});
   S.round=r;save();render();
-  document.getElementById('roundBox').scrollIntoView({behavior:'smooth',block:'start'});
+  $('roundBox').scrollIntoView({behavior:'smooth',block:'start'});
   beep(784,.2,'square',.08);
 }
+function swapItem(i){
+  const r=S.round,it=r.items[i],k=kid(it.kids[0]);
+  if(r.swapped[k.id])return toast('כבר השתמשת בג׳וקר בסיבוב הזה');
+  const used=new Set(r.items.map(x=>x.cid).filter(Boolean));
+  const c=pickChore(lvlOf(k.age),used);
+  r.items[i]=Object.assign(soloItem(k,c),{done:false});r.swapped[k.id]=true;S.stats.swaps++;
+  r.minutes=Math.max(r.minutes,c.mins);save();renderRound();beep(500,.1);beep(700,.15);toast(`🔄 ${k.name} ${G(k,'קיבל','קיבלה')} משימה חדשה`);
+}
 
-/* ---------- rendering ---------- */
+/* ---------- rendering: game ---------- */
 function renderTop(){
-  const pct=Math.min(100,Math.round(S.jar/S.goal*100));
-  $('jarBox').innerHTML=`<div class="pot">🏺</div><div class="info"><h3>צנצנת האוצר המשפחתית</h3><div class="bar"><i style="width:${pct}%"></i></div>
-  <small><b>${S.jar}</b> מתוך ${S.goal} ⭐ · הפרס: ${esc(S.reward)}</small>
-  ${S.jar>=S.goal?`<div class="unlock"><b>🎉 הצלחתם ביחד! פתחתם: ${esc(S.reward)}</b><button id="claimBtn">קיבלנו! צנצנת חדשה</button></div>`:''}</div>`;
+  const tg=S.shop.find(p=>p.id===S.target)||S.shop.filter(p=>p.c>S.jar).sort((a,b)=>a.c-b.c)[0]||S.shop[0];
+  const ps=PET[petStage(S.xp)],mon=MON[(S.boss.lvl-1)%MON.length];
+  const today=dayStr(),streakAlive=S.streak.last&&daysBetween(S.streak.last,today)<=1;
+  $('strip').innerHTML=`
+   <div class="card" data-tab="shop"><div class="ic">⭐</div><div style="flex:1"><b>${S.jar}</b><small>${tg?`🎯 ${esc(tg.e)} ${esc(tg.n)} · ${Math.min(S.jar,tg.c)}/${tg.c}`:'בקופה'}</small>${tg?`<div class="bar"><i style="width:${Math.min(100,S.jar/tg.c*100)}%"></i></div>`:''}</div></div>
+   <div class="card" data-tab="adv"><div class="ic">${ps.e}</div><div><b>${esc(S.pet.name)}</b><small>${ps.n}</small></div></div>
+   <div class="card" data-tab="adv"><div class="ic">${mon.e}</div><div style="flex:1"><b>${S.boss.hp} ❤️</b><small>${mon.n}</small><div class="hp" style="height:8px;margin:4px 0 0"><i style="width:${S.boss.hp/bossMax(S.boss.lvl)*100}%"></i></div></div></div>
+   <div class="card"><div class="ic">🔥</div><div><b>${streakAlive?S.streak.count:0}</b><small>ימים ברצף</small></div></div>`;
   const cap=S.round?.capId;
   $('kidsRow').innerHTML=S.kids.map(k=>`<div class="kid" style="--c:${esc(k.color)}">${cap===k.id?'<span class="crown" title="קפטן">👑</span>':''}<div class="av">${esc(k.emoji)}</div><b>${esc(k.name)}</b><small>גיל ${+k.age} · ${LV[lvlOf(k.age)].name}</small><br><small>תרם${G(k,'','ה')} ${k.stars} ⭐</small></div>`).join('');
 }
-function fmt(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function timerHtml(r){
-  if(!r.startedAt)return `<div class="timer"><span class="t">${fmt(r.minutes*60)}</span><button id="startT">▶ מתחילים! נגד השעון</button></div>`;
+  if(!r.startedAt)return `<div class="timer"><span class="t">${fmt(r.minutes*60)}</span><button class="primary" id="startT">▶ מתחילים! נגד השעון</button></div>`;
   const left=r.minutes*60-(Date.now()-r.startedAt)/1000;
-  return `<div class="timer"><span class="t ${left<=30?'late':''}" id="tVal">${left>0?fmt(left):'⏰ 0:00'}</span><span class="muted" id="tMsg">${left>0?'מסיימים לפני הזמן = +3 ⭐ לצנצנת':'הזמן נגמר – אבל עדיין אפשר לסיים!'}</span></div>`;
+  return `<div class="timer"><span class="t ${left<=30?'late':''}" id="tVal">${left>0?fmt(left):'⏰ 0:00'}</span><span class="muted" id="tMsg">${left>0?'מסיימים לפני הזמן = +3 ⭐':'הזמן נגמר – אבל עדיין אפשר לסיים!'}</span></div>`;
 }
 function renderRound(){
   const r=S.round,box=$('roundBox');
   $('spinBtn').disabled=!!r||spinning;
   $('spinBtn').textContent=r?'קודם מסיימים את הסיבוב 😉':'סובבו את הגלגל!';
-  if(!r){box.innerHTML=`<div class="empty"><div class="big">🎡</div><h2>מי מוכן למשימה?</h2><p class="muted">סובבו את הגלגל כדי לגלות מה עושים עכשיו. כל כוכב נכנס לצנצנת המשותפת!</p></div>`;return}
+  if(!r){box.innerHTML=`<div class="empty"><div class="big">🎡</div><h2>מי מוכן למשימה?</h2><p class="muted">סובבו את הגלגל כדי לגלות מה עושים עכשיו. כל כוכב מגדל את ${esc(S.pet.name)} ופוגע במפלצת!</p></div>`;return}
   const cap=kid(r.capId),all=r.items.every(i=>i.done);
   box.innerHTML=`<h2>${esc(r.title)}</h2><p class="sub">${esc(r.sub)}${r.mult>1?' · <b>כל כוכב x2!</b>':''}</p>
   ${timerHtml(r)}
@@ -369,82 +449,205 @@ function renderRound(){
     const body=it.secret&&!it.shown&&!it.done
       ?`<button class="secret" data-reveal="${i}">🤫 רק ${esc(ks[0].name)} ${G(ks[0],'מסתכל','מסתכלת')}! לחצו לגלות</button>`
       :`<div class="what"><b>${esc(it.emoji)} ${esc(it.text)}</b>${it.note?`<small>${esc(it.note)}</small>`:''}<small>${'⭐'.repeat(Math.min(it.stars*r.mult,8))}</small></div>
-        <button class="go" data-done="${i}">${it.done?'✓ בוצע':'סיימתי!'}</button>`;
+        <div class="acts">${it.swap&&!it.done&&!r.swapped[ks[0].id]?`<button class="soft swap" data-swap="${i}" title="ג׳וקר: החלפת משימה">🔄</button>`:''}${it.secret&&!it.done?`<button class="soft swap" data-hide="${i}" title="הסתרה">🙈</button>`:''}<button class="go" data-done="${i}">${it.done?'✓ בוצע':'סיימתי!'}</button></div>`;
     return `<div class="item ${it.done?'done':''}"><div class="who">${ks.map(k=>`<span>${esc(k.emoji)}</span><small style="color:${esc(k.color)}">${esc(k.name)}</small>`).join('')}</div>${body}</div>`}).join('')}
-  ${all?`<button class="five" id="fiveBtn">✋ כיף משולש! כולם ביחד</button>`:`<div class="helps"><span class="muted">🤝 מישהו עזר לאח או לאחות? כוכב עזרה:</span><div>${S.kids.map(k=>`<button data-help="${k.id}">${esc(k.emoji)} ${esc(k.name)} ${G(k,'עזר','עזרה')}</button>`).join('')}</div></div>`}
+  ${all?`<button class="five" id="fiveBtn">✋ כיף משולש! כולם ביחד</button>`:`<div class="helps"><span class="muted">🤝 מישהו עזר לאח או לאחות? כוכב עזרה:</span><div>${S.kids.map(k=>`<button class="soft" data-help="${k.id}">${esc(k.emoji)} ${esc(k.name)} ${G(k,'עזר','עזרה')}</button>`).join('')}</div></div>`}
   <div style="text-align:center"><button class="cancel" id="cancelBtn">ביטול הסיבוב</button></div>`;
 }
 function renderLog(){
   $('logBox').innerHTML=S.history.length?'<b>📜 סיבובים אחרונים:</b><br>'+S.history.slice(0,6).map(h=>`${esc(h.date)} · ${esc(h.title)} · +${h.total} ⭐`).join('<br>'):'';
 }
-function render(){renderTop();renderRound();renderLog()}
 
-/* ---------- actions ---------- */
+/* ---------- rendering: adventure ---------- */
+function renderAdv(){
+  const i=petStage(S.xp),ps=PET[i],nx=PET[i+1];
+  const days=S.lastRound?daysBetween(S.lastRound,dayStr()):99;
+  const mood=days===0?'שמח ומלא אנרגיה 😄':days===1?'קצת משועמם… מחכה לסיבוב 🙂':'רעב! עשו סיבוב כדי להאכיל אותו 😢';
+  $('petBox').innerHTML=`<div class="em" id="petEm">${ps.e}</div><h2>${esc(S.pet.name)}</h2><p class="muted" style="margin:4px 0">${ps.n} · שלב ${i+1} מתוך ${PET.length}</p>
+   ${nx?`<div class="bar"><i style="width:${(S.xp-ps.at)/(nx.at-ps.at)*100}%"></i></div><small class="muted">עוד ${nx.at-S.xp} ⭐ עד ש${esc(S.pet.name)} יהפוך ל${nx.n} ${nx.e}</small>`:'<p><b>הגעתם לשלב האגדי! 🌟</b></p>'}
+   <p><b>מצב רוח:</b> ${mood}</p>
+   <div class="evo">${PET.map((p,j)=>`<span class="${j>i?'off':''}" title="${p.n}">${p.e}</span>`).join('➜')}</div>
+   <button class="primary" id="patBtn" style="margin-top:12px">🤗 ללטף את ${esc(S.pet.name)}</button>`;
+  const mon=MON[(S.boss.lvl-1)%MON.length],mx=bossMax(S.boss.lvl);
+  $('bossBox').innerHTML=`<div class="em">${mon.e}</div><h2>${mon.n}</h2><p class="muted" style="margin:4px 0">מפלצת שלב ${S.boss.lvl} · ניצחתם כבר ${S.stats.boss} מפלצות</p>
+   <div class="hp"><i style="width:${S.boss.hp/mx*100}%"></i></div><b>${S.boss.hp} / ${mx} ❤️</b>
+   <p>כל כוכב שאתם מרוויחים פוגע במפלצת. מנצחים אותה ביחד ומקבלים <b>תיבת אוצר של ${5+S.boss.lvl*2} ⭐</b>!</p>`;
+  $('badgeBox').innerHTML=BADGES.map(b=>`<div class="badge ${S.badges.includes(b.id)?'':'off'}"><div class="e">${b.e}</div><b>${b.n}</b><small>${b.d}</small></div>`).join('');
+}
+
+/* ---------- rendering: shop ---------- */
+function renderShop(){
+  $('balNum').textContent=S.jar;
+  const v=S.vote;
+  $('shopBox').innerHTML=S.shop.slice().sort((a,b)=>a.c-b.c).map(p=>{
+    const voting=v&&v.id===p.id,yes=voting?S.kids.filter(k=>v.yes[k.id]).length:0,can=S.jar>=p.c;
+    return `<div class="card prize ${S.target===p.id?'tgt':''}"><div class="e">${esc(p.e)}</div><b>${esc(p.n)}</b><div class="cost">${p.c} ⭐</div>
+     <div class="bar"><i style="width:${Math.min(100,S.jar/p.c*100)}%"></i></div>
+     ${voting?`<div class="vote"><small>מי מסכים? (${yes}/${S.kids.length})</small><div class="row">${S.kids.map(k=>`<button class="soft" data-yes="${k.id}" aria-pressed="${!!v.yes[k.id]}">${esc(k.emoji)} ${v.yes[k.id]?'✋':G(k,'מסכים','מסכימה')}</button>`).join('')}</div><button class="cancel" data-unvote="1">ביטול</button></div>`
+      :`<div class="row"><button class="primary" data-pick="${p.id}" ${can?'':'disabled'}>${can?'בוחרים בזה!':`חסרים ${p.c-S.jar} ⭐`}</button><button class="soft" data-target="${p.id}" title="מטרה">${S.target===p.id?'🎯 המטרה':'🎯'}</button></div>`}
+    </div>`}).join('');
+  $('redeemBox').innerHTML=S.redeemed.length?S.redeemed.slice(0,20).map(r=>`${esc(r.date)} · ${esc(r.e)} ${esc(r.n)}`).join('<br>'):'עוד לא קניתם פרסים. קדימה לעבודה! 💪';
+}
+function render(){renderTop();renderRound();renderLog();renderAdv();renderShop()}
+
+/* ---------- progress ---------- */
+function checkBadges(){
+  const nw=BADGES.filter(b=>!S.badges.includes(b.id)&&b.t(S));
+  nw.forEach(b=>S.badges.push(b.id));return nw;
+}
 function finishRound(){
   const r=S.round;if(!r)return;
   const lines=[];let total=0;
   S.kids.forEach(k=>{let e=0;r.items.forEach(it=>{if(it.kids.includes(k.id))e+=it.stars*r.mult});k.stars+=e;total+=e;if(e)lines.push(`${esc(k.emoji)} ${esc(k.name)}: +${e} ⭐`)});
   if(r.bonus){total+=r.bonus;lines.push(`🤝 בונוס שיתוף פעולה: +${r.bonus} ⭐`)}
-  if(r.startedAt&&Date.now()-r.startedAt<=r.minutes*60000){total+=3;lines.push('⏱️ ניצחתם את השעון: +3 ⭐')}
+  if(r.startedAt&&Date.now()-r.startedAt<=r.minutes*60000){total+=3;S.stats.clock++;lines.push('⏱️ ניצחתם את השעון: +3 ⭐')}
   if(r.helps)lines.push(`💛 כוכבי עזרה בסיבוב: ${r.helps}`);
-  const before=S.jar;S.jar+=total;
-  S.history.unshift({date:new Date().toLocaleDateString('he-IL'),title:r.title,total:total+r.helps});S.history=S.history.slice(0,30);
+  /* streak */
+  const today=dayStr();
+  if(S.streak.last!==today){S.streak.count=S.streak.last&&daysBetween(S.streak.last,today)===1?S.streak.count+1:1;S.streak.last=today}
+  S.lastRound=today;
+  /* pet */
+  const st0=petStage(S.xp);S.jar+=total;S.xp+=total;
+  /* boss */
+  const mon=MON[(S.boss.lvl-1)%MON.length];let bossLine=`⚔️ פגעתם ב${mon.n}: −${total} ❤️`,loot=0;
+  S.boss.hp-=total;
+  if(S.boss.hp<=0){loot=5+S.boss.lvl*2;S.jar+=loot;S.xp+=loot;S.stats.boss++;S.boss.lvl++;S.boss.hp=bossMax(S.boss.lvl);
+    bossLine=`⚔️ ניצחתם את ${mon.e} ${mon.n}! תיבת אוצר: +${loot} ⭐`}
+  const st1=petStage(S.xp);
+  S.stats.rounds++;if(['team','elf','buddy'].includes(r.mode))S.stats[r.mode]++;
+  S.history.unshift({date:new Date().toLocaleDateString('he-IL'),title:r.title,total:total+r.helps+loot});S.history=S.history.slice(0,30);
+  const nb=checkBadges();
   let elf='';
   if(r.mode==='elf')elf='<p><b>🎁 חשיפת הגמדים:</b><br>'+r.items.map(it=>`${esc(kid(it.kids[0]).name)} ${G(kid(it.kids[0]),'היה הגמד','הייתה הגמדה')} של ${esc(kid(it.to).name)}`).join('<br>')+'</p>';
   S.round=null;save();render();
-  const unlocked=before<S.goal&&S.jar>=S.goal;
-  $('modalCard').innerHTML=`<div class="big">${unlocked?'🏆':'🙌'}</div><h2>${unlocked?'פתחתם את האוצר!':'כל הכבוד צוות!'}</h2>
-    <ul>${lines.map(l=>`<li>${l}</li>`).join('')}</ul>${elf}
-    <p><b>סה״כ לצנצנת: +${total} ⭐</b>${unlocked?`<br>🎉 הפרס: ${esc(S.reward)}`:''}</p>
-    <button class="spin" id="closeModal">יאללה!</button>`;
-  $('modal').hidden=false;tada();confetti(unlocked?300:150);
+  const evo=st1>st0?`<p><b>✨ ${esc(S.pet.name)} התפתח: ${PET[st1].e} ${PET[st1].n}!</b></p>`:'';
+  showModal(`<div class="big">${loot?'🏆':st1>st0?PET[st1].e:'🙌'}</div><h2>כל הכבוד צוות!</h2>
+    <ul>${lines.map(l=>`<li>${l}</li>`).join('')}<li>${bossLine}</li><li>🔥 רצף: ${S.streak.count===1?'יום ראשון':S.streak.count+' ימים'}</li></ul>${elf}${evo}
+    ${nb.length?`<p><b>🏅 הישג חדש:</b><br>${nb.map(b=>`${b.e} ${b.n}`).join('<br>')}</p>`:''}
+    <p><b>סה״כ: +${total+loot} ⭐ · בקופה: ${S.jar} ⭐</b></p>
+    <button class="spin" data-close="1">יאללה!</button>`);
+  tada();confetti(loot||nb.length||st1>st0?300:150);
 }
-document.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  const r=S.round;
-  if(b.id==='spinBtn')spin();
-  else if(b.dataset.mode){if(!r&&!spinning)startRound(b.dataset.mode);else toast('קודם מסיימים את הסיבוב הנוכחי')}
-  else if(b.id==='startT'){r.startedAt=Date.now();save();renderRound();beep(660,.15);}
-  else if(b.dataset.reveal){r.items[b.dataset.reveal].shown=true;save();renderRound()}
-  else if(b.dataset.done){const it=r.items[b.dataset.done];it.done=!it.done;save();renderRound();if(it.done){beep(880,.12);beep(1320,.18);confetti(30)}}
-  else if(b.dataset.help){const k=kid(b.dataset.help);k.stars++;S.jar++;r.helps++;save();renderTop();toast(`💛 כוכב עזרה ל${k.name}!`);beep(1046,.15)}
-  else if(b.id==='fiveBtn')finishRound();
-  else if(b.id==='cancelBtn'){S.round=null;save();render()}
-  else if(b.id==='closeModal')$('modal').hidden=true;
-  else if(b.id==='claimBtn'){S.jar=Math.max(0,S.jar-S.goal);save();render();confetti(200);toast('צנצנת חדשה – מתחילים לאסוף!')}
-  else if(b.id==='tabGame'||b.id==='tabSet'){const set=b.id==='tabSet';$('game').hidden=set;$('settings').hidden=!set;$('tabGame').setAttribute('aria-pressed',!set);$('tabSet').setAttribute('aria-pressed',set);if(set)renderSettings();else render()}
-  else if(b.dataset.delc){S.chores=S.chores.filter(c=>c.id!==b.dataset.delc);save();renderSettings()}
-  else if(b.dataset.delt){S.team=S.team.filter(c=>c.id!==b.dataset.delt);save();renderSettings()}
-  else if(b.id==='resetBtn'){
-    if(b.dataset.sure){S.kids.forEach(k=>k.stars=0);S.jar=0;S.history=[];S.round=null;save();b.textContent='אופס ✓';delete b.dataset.sure;render()}
-    else{b.dataset.sure=1;b.textContent='בטוחים? לחצו שוב'}
+
+/* ---------- add / edit chore modal ---------- */
+const EMO=['🧸','🧹','🧺','🍽️','🛏️','🪴','👟','🧽','🗑️','📚','🐶','🐱','🚗','🧼','🪟','🥗','🛁','🎒','🧃','✨'];
+let qa={type:'solo',lv:2,edit:null};
+function openAdd(type='solo',editId=null){
+  const ex=editId?(type==='team'?S.team:S.chores).find(c=>c.id===editId):null;
+  qa={type,lv:ex?.level||2,edit:editId};
+  const fits=l=>S.kids.filter(k=>lvlOf(k.age)>=l).map(k=>esc(k.emoji)).join('');
+  showModal(`<h2>${ex?'✏️ עריכת מטלה':'➕ מטלה חדשה'}</h2>
+  <form class="qa" id="qaForm">
+   ${ex?'':`<div class="seg"><button type="button" class="soft" data-qtype="solo" aria-pressed="${type==='solo'}">🎯 משימה אישית</button><button type="button" class="soft" data-qtype="team" aria-pressed="${type==='team'}">🤝 מבצע צוות</button></div>`}
+   <div class="emos">${EMO.map(e=>`<button type="button" data-qemo="${e}">${e}</button>`).join('')}</div>
+   <div style="display:grid;grid-template-columns:70px minmax(0,1fr);gap:8px"><input id="qaEmoji" aria-label="אימוג׳י" value="${esc(ex?.emoji||'🧹')}" style="text-align:center;font-size:22px"><input id="qaText" placeholder="${type==='team'?'שם המבצע, למשל: מבצע חדר משחקים':'מה עושים? למשל: לסדר את הארון'}" value="${esc(ex?(ex.text||ex.title):'')}"></div>
+   <div id="qaSolo" ${type==='team'?'hidden':''}><div class="lvs">${[1,2,3].map(l=>`<button type="button" class="soft" data-qlv="${l}" aria-pressed="${qa.lv===l}">${LV[l].dot} ${LV[l].name} (${[3,7,10][l-1]}+) · מתאים ל: ${fits(l)}</button>`).join('')}</div></div>
+   <div id="qaTeam" ${type==='team'?'':'hidden'}>
+    <label>תפקיד לגדול (10+)<input id="qaR3" value="${esc(ex?.roles?.[3]||'')}"></label>
+    <label>תפקיד לאמצעי (7+)<input id="qaR2" value="${esc(ex?.roles?.[2]||'')}"></label>
+    <label>תפקיד לקטן (3+)<input id="qaR1" value="${esc(ex?.roles?.[1]||'')}"></label></div>
+   <label>כמה דקות בערך?<input id="qaMins" type="number" min="1" max="60" value="${ex?.mins||5}"></label>
+   <button class="primary" type="submit" style="font-size:18px">${ex?'שמירה':'הוספה לגלגל ✓'}</button>
+   <button type="button" class="cancel" data-close="1">ביטול</button>
+  </form>`);
+  setTimeout(()=>$('qaText')?.focus(),50);
+}
+function saveAdd(){
+  const text=$('qaText').value.trim(),emoji=$('qaEmoji').value.trim()||'✨',mins=Math.max(1,+$('qaMins').value||5);
+  if(!text)return toast('צריך לכתוב מה המטלה');
+  if(qa.type==='team'){
+    const rs=[3,2,1].map(l=>$('qaR'+l).value.trim());
+    if(rs.some(x=>!x))return toast('צריך תפקיד לכל אחד מהילדים');
+    const t=T(emoji,text,mins,...rs);
+    if(qa.edit){const i=S.team.findIndex(x=>x.id===qa.edit);t.id=qa.edit;S.team[i]=t}else S.team.push(t);
+  }else{
+    const c=C(emoji,text,qa.lv,mins);
+    if(qa.edit){const i=S.chores.findIndex(x=>x.id===qa.edit);c.id=qa.edit;S.chores[i]=c}else S.chores.push(c);
   }
-});
-setInterval(()=>{const r=S.round;if(!r||!r.startedAt||!$('tVal'))return;const left=r.minutes*60-(Date.now()-r.startedAt)/1000;
-  $('tVal').textContent=left>0?fmt(left):'⏰ 0:00';$('tVal').classList.toggle('late',left<=30);
-  if(left<=0)$('tMsg').textContent='הזמן נגמר – אבל עדיין אפשר לסיים!';},500);
+  save();closeModal();renderSettings();toast(qa.edit?'נשמר ✓':'המטלה נוספה לגלגל ✓');beep(880,.12);
+}
 
 /* ---------- settings ---------- */
 function renderSettings(){
   $('kidsEdit').innerHTML=S.kids.map((k,i)=>`<div class="krow"><input type="text" id="ke${i}" value="${esc(k.emoji)}" aria-label="אימוג׳י"><input type="text" id="kn${i}" value="${esc(k.name)}" aria-label="שם"><input type="number" id="ka${i}" min="2" max="18" value="${+k.age}" aria-label="גיל"><select id="kg${i}" aria-label="מין"><option value="m" ${k.gender==='m'?'selected':''}>בן</option><option value="f" ${k.gender==='f'?'selected':''}>בת</option></select></div>`).join('');
-  $('goalIn').value=S.goal;$('rewardIn').value=S.reward;
-  $('choreList').innerHTML=[3,2,1].map(l=>S.chores.filter(c=>c.level===l).map(c=>`<li><span>${esc(c.emoji)} ${esc(c.text)} <small class="muted">· ${+c.mins} דק׳</small></span><b class="lv" style="background:${LV[l].c}">${LV[l].name}</b><button data-delc="${c.id}" aria-label="מחיקה">✕</button></li>`).join('')).join('');
-  $('teamList').innerHTML=S.team.map(t=>`<li><span><b>${esc(t.emoji)} ${esc(t.title)}</b><br><small class="muted">10+: ${esc(t.roles[3])} · 7+: ${esc(t.roles[2])} · 3+: ${esc(t.roles[1])}</small></span><button data-delt="${t.id}" aria-label="מחיקה">✕</button></li>`).join('');
+  $('petName').value=S.pet.name;
+  $('choreList').innerHTML=[3,2,1].map(l=>S.chores.filter(c=>c.level===l).map(c=>`<li><span>${esc(c.emoji)} ${esc(c.text)} <small class="muted">· ${+c.mins} דק׳</small></span><b class="lv" style="background:${LV[l].c}">${LV[l].name}</b><button data-edc="${c.id}" aria-label="עריכה">✏️</button><button class="del" data-delc="${c.id}" aria-label="מחיקה">✕</button></li>`).join('')).join('');
+  $('teamList').innerHTML=S.team.map(t=>`<li><span><b>${esc(t.emoji)} ${esc(t.title)}</b><br><small class="muted">10+: ${esc(t.roles[3])} · 7+: ${esc(t.roles[2])} · 3+: ${esc(t.roles[1])}</small></span><button data-edt="${t.id}" aria-label="עריכה">✏️</button><button class="del" data-delt="${t.id}" aria-label="מחיקה">✕</button></li>`).join('');
+  $('prizeList').innerHTML=S.shop.map(p=>`<li><span>${esc(p.e)} ${esc(p.n)} · ${p.c} ⭐</span><button class="del" data-delp="${p.id}" aria-label="מחיקה">✕</button></li>`).join('');
 }
+
+/* ---------- events ---------- */
+function setTab(t){
+  for(const id of ['game','adv','shop','settings'])$(id).hidden=id!==t;
+  document.querySelectorAll('nav [data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));
+  if(t==='settings')renderSettings();else render();
+  scrollTo({top:0,behavior:'smooth'});
+}
+document.addEventListener('click',e=>{
+  if(e.target.id==='modal')return closeModal();
+  const b=e.target.closest('button,[data-tab]');if(!b)return;
+  const r=S.round,d=b.dataset;
+  if(d.tab)return setTab(d.tab);
+  if(b.id==='spinBtn')spin();
+  else if(b.id==='soundBtn'){S.sound=!S.sound;save();b.textContent=S.sound?'🔊':'🔇'}
+  else if(d.mode){if(!r&&!spinning)startRound(d.mode);else toast('קודם מסיימים את הסיבוב הנוכחי')}
+  else if(b.id==='startT'){r.startedAt=Date.now();save();renderRound();beep(660,.15)}
+  else if(d.reveal){r.items[d.reveal].shown=true;save();renderRound()}
+  else if(d.hide){r.items[d.hide].shown=false;save();renderRound()}
+  else if(d.swap)swapItem(+d.swap);
+  else if(d.done){const it=r.items[d.done];it.done=!it.done;save();renderRound();if(it.done){beep(880,.12);beep(1320,.18);confetti(30)}}
+  else if(d.help){const k=kid(d.help);k.stars++;S.jar++;S.xp++;r.helps++;S.stats.helps++;const nb=checkBadges();save();renderTop();toast(`💛 כוכב עזרה ל${k.name}!`+(nb.length?` · 🏅 ${nb[0].n}`:''));beep(1046,.15)}
+  else if(b.id==='fiveBtn')finishRound();
+  else if(b.id==='cancelBtn'){S.round=null;save();render()}
+  else if(d.close)closeModal();
+  else if(d.add)openAdd(d.add==='team'?'team':'solo');
+  else if(d.qtype){qa.type=d.qtype;document.querySelectorAll('[data-qtype]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.qtype===qa.type));$('qaSolo').hidden=qa.type==='team';$('qaTeam').hidden=qa.type!=='team';$('qaText').placeholder=qa.type==='team'?'שם המבצע, למשל: מבצע חדר משחקים':'מה עושים? למשל: לסדר את הארון'}
+  else if(d.qemo)$('qaEmoji').value=d.qemo;
+  else if(d.qlv){qa.lv=+d.qlv;document.querySelectorAll('[data-qlv]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.qlv===qa.lv))}
+  else if(d.edc)openAdd('solo',d.edc);
+  else if(d.edt)openAdd('team',d.edt);
+  else if(d.delc){S.chores=S.chores.filter(c=>c.id!==d.delc);save();renderSettings()}
+  else if(d.delt){S.team=S.team.filter(c=>c.id!==d.delt);save();renderSettings()}
+  else if(d.delp){S.shop=S.shop.filter(c=>c.id!==d.delp);save();renderSettings()}
+  else if(d.target){S.target=S.target===d.target?null:d.target;save();renderShop();renderTop()}
+  else if(d.pick){S.vote={id:d.pick,yes:{}};save();renderShop()}
+  else if(d.unvote){S.vote=null;save();renderShop()}
+  else if(d.yes){
+    S.vote.yes[d.yes]=!S.vote.yes[d.yes];beep(700,.08);
+    const p=S.shop.find(x=>x.id===S.vote.id);
+    if(p&&S.kids.every(k=>S.vote.yes[k.id])&&S.jar>=p.c){
+      S.jar-=p.c;S.redeemed.unshift({e:p.e,n:p.n,date:new Date().toLocaleDateString('he-IL')});S.stats.shop++;S.vote=null;if(S.target===p.id)S.target=null;
+      const nb=checkBadges();save();render();tada();confetti(300);
+      showModal(`<div class="big">${esc(p.e)}</div><h2>קניתם ביחד: ${esc(p.n)}!</h2><p>כולם הסכימו – ככה עושים את זה בצוות 💪</p>${nb.length?`<p>🏅 ${nb.map(b=>b.e+' '+b.n).join(' · ')}</p>`:''}<p class="muted">נשארו בקופה ${S.jar} ⭐</p><button class="spin" data-close="1">יש!</button>`);
+    }else{save();renderShop()}
+  }
+  else if(b.id==='patBtn'){
+    const box=$('petBox');for(let i=0;i<5;i++){const h=document.createElement('span');h.className='heart';h.textContent=rnd(['💖','💛','💜','⭐']);h.style.left=(30+Math.random()*40)+'%';h.style.top='40%';h.style.animationDelay=i*.1+'s';box.appendChild(h);setTimeout(()=>h.remove(),1500)}
+    beep(1200,.1);beep(1500,.15);toast(rnd([`${S.pet.name} אומר: תודה שאתם מנקים יחד!`,`${S.pet.name} מגרגר מאושר 💤`,`${S.pet.name} רוצה עוד כוכבים! 🍪`,`${S.pet.name} גאה בצוות שלו 🦸`]));
+  }
+  else if(b.id==='resetBtn'){
+    if(d.sure){Object.assign(S,{jar:0,xp:0,history:[],round:null,badges:[],boss:{lvl:1,hp:bossMax(1)},streak:{last:null,count:0},lastRound:null,vote:null,redeemed:[],stats:structuredClone(DEFAULT.stats)});S.kids.forEach(k=>k.stars=0);save();b.textContent='אופס ✓';delete d.sure;render()}
+    else{d.sure=1;b.textContent='בטוחים? לחצו שוב'}
+  }
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(e.target.id==='qaForm')saveAdd();
+  if(e.target.id==='prizeForm'){const n=$('pzN').value.trim();if(!n)return;S.shop.push(P($('pzE').value||'🎈',n,Math.max(1,+$('pzC').value||10)));$('pzN').value='';save();renderSettings();toast('הפרס נוסף לחנות ✓')}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+setInterval(()=>{const r=S.round;if(!r||!r.startedAt||!$('tVal'))return;const left=r.minutes*60-(Date.now()-r.startedAt)/1000;
+  $('tVal').textContent=left>0?fmt(left):'⏰ 0:00';$('tVal').classList.toggle('late',left<=30);
+  if(left<=0)$('tMsg').textContent='הזמן נגמר – אבל עדיין אפשר לסיים!'},500);
 $('settings').addEventListener('input',e=>{
   const m=e.target.id.match(/^k([enag])(\d+)$/);
   if(m){const k=S.kids[+m[2]],v=e.target.value;if(m[1]==='e')k.emoji=v;if(m[1]==='n')k.name=v;if(m[1]==='a')k.age=Math.max(2,+v||2);save();return}
-  if(e.target.id==='goalIn'){S.goal=Math.max(5,+e.target.value||5);save()}
-  if(e.target.id==='rewardIn'){S.reward=e.target.value;save()}
+  if(e.target.id==='petName'){S.pet.name=e.target.value||'הדרקון';save()}
 });
 $('settings').addEventListener('change',e=>{const m=e.target.id.match(/^kg(\d+)$/);if(m){S.kids[+m[1]].gender=e.target.value;save()}});
-$('choreForm').addEventListener('submit',e=>{e.preventDefault();const t=$('chText').value.trim();if(!t)return;
-  S.chores.push(C($('chEmoji').value||'✨',t,+$('chLevel').value,Math.max(1,+$('chMins').value||5)));$('chText').value='';save();renderSettings();toast('נוספה משימה ✓')});
-$('teamForm').addEventListener('submit',e=>{e.preventDefault();
-  S.team.push(T($('tmEmoji').value||'🚀',$('tmTitle').value.trim(),Math.max(1,+$('tmMins').value||8),$('tmR3').value.trim(),$('tmR2').value.trim(),$('tmR1').value.trim()));
-  ['tmTitle','tmR3','tmR2','tmR1'].forEach(i=>$(i).value='');save();renderSettings();toast('נוסף מבצע צוות ✓')});
 
-buildWheel();render();
+$('soundBtn').textContent=S.sound?'🔊':'🔇';
+buildWheel();save();render();
 }
 </script>
 </body>
