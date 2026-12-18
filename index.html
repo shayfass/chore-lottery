@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>גלגל המטלות המשפחתי</title>
+<meta name="claude:search" content="משחק מטלות בית לילדים: מסובבים גלגל מזל שמגריל סוג סיבוב – משימה אישית, משימת צוות, חונך ומתלמד, גמד סודי או כוכבים כפולים – והאפליקציה מחלקת לכל ילד משימה שמתאימה לגילו. הכוכבים נאספים לצנצנת אוצר משפחתית משותפת שפותחת פרס. עיצוב צבעוני ושמח, בעברית, עם טיימר, קונפטי ומסך הגדרות לעריכת ילדים ומטלות.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFF6E0,#1B1638);--card:light-dark(#ffffff,#2A2350);--ink:light-dark(#2B2250,#F6F1FF);--mut:light-dark(#6B6290,#B9B0DA);--line:light-dark(#F0E3C2,#3B3270);--pri:#6C4BFF;--acc:#FF5FA2;--sun:#FFB020;--ok:#18B67A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.card{background:var(--card);border-radius:22px;padding:16px;box-shadow:0 4px 0 var(--line)}
+h1,h2,h3{margin:0;line-height:1.1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--pri);color:#fff;padding:14px 0 18px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{font-size:clamp(26px,6vw,40px);font-weight:900}
+nav{display:flex;gap:6px;background:#ffffff26;padding:4px;border-radius:16px}
+nav button{background:transparent;color:#fff}
+nav button[aria-pressed=true]{background:#fff;color:var(--pri)}
+</style>
+<header><div class="wrap">
+  <h1>🎡 גלגל המטלות</h1>
+  <nav><button id="tabGame" aria-pressed="true">משחק</button><button id="tabSet" aria-pressed="false">הגדרות</button></nav>
+</div></header>
+
+<main id="game" class="wrap">
+<style>
+.jar{margin-top:16px;display:flex;gap:14px;align-items:center}
+.jar .pot{font-size:44px}
+.jar .info{flex:1}
+.bar{height:18px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--acc));border-radius:99px;transition:width .8s}
+.jar small{color:var(--mut)}
+.unlock{margin-top:10px;background:var(--ok);color:#fff;padding:12px;border-radius:16px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.unlock button{background:#fff;color:var(--ok)}
+.kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;margin-top:14px}
+.kid{background:var(--card);border-radius:20px;padding:12px 8px;text-align:center;border-bottom:6px solid var(--c);position:relative}
+.kid .av{font-size:40px;line-height:1.1}
+.kid b{display:block;font-size:17px}
+.kid small{color:var(--mut)}
+.crown{position:absolute;top:-10px;inset-inline-start:8px;font-size:24px}
+</style>
+<section class="card jar" id="jarBox"></section>
+<section class="kids" id="kidsRow"></section>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+@media(min-width:760px){.stage{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.wheelBox{text-align:center;padding:20px 16px}
+.wheelWrap{position:relative;width:min(320px,80vw);aspect-ratio:1;margin:0 auto 14px}
+.wheelWrap svg{width:100%;height:100%;transition:transform 4.2s cubic-bezier(.12,.75,.12,1);filter:drop-shadow(0 6px 0 #0002)}
+.pointer{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:40px;z-index:2;filter:drop-shadow(0 2px 0 #0003)}
+.hub{position:absolute;inset:38%;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:30px;box-shadow:0 0 0 6px var(--sun)}
+.spin{background:var(--acc);color:#fff;font-size:22px;padding:14px 34px;border-radius:99px;box-shadow:0 5px 0 #c23a78}
+.spin:active{transform:translateY(3px);box-shadow:0 2px 0 #c23a78}
+.spin:disabled{opacity:.5;cursor:default}
+.manual{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.manual button{background:var(--bg);color:var(--ink);font-size:14px;padding:6px 10px;min-height:40px;border:2px solid var(--line)}
+.muted{color:var(--mut);font-size:14px}
+</style>
+<div class="stage">
+<section class="card wheelBox">
+  <div class="wheelWrap"><div class="pointer">🔻</div><svg id="wheel" viewBox="0 0 300 300" aria-hidden="true"></svg><div class="hub">⭐</div></div>
+  <button class="spin" id="spinBtn">סובבו את הגלגל!</button>
+  <p class="muted" style="margin:10px 0 0">או בחירה ידנית של סוג הסיבוב:</p>
+  <div class="manual" id="manual"></div>
+</section>
+
+<style>
+.round h2{font-size:26px}
+.round .sub{color:var(--mut);margin:4px 0 12px}
+.timer{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.timer .t{font-size:34px;font-weight:900;font-variant-numeric:tabular-nums}
+.timer .late{color:#E5484D}
+.timer button{background:var(--pri);color:#fff}
+.item{border:3px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px;display:flex;gap:12px;align-items:center}
+.item.done{border-color:var(--ok);background:light-dark(#E9FBF3,#173B33)}
+.item .who{display:flex;flex-direction:column;align-items:center;min-width:64px}
+.item .who span{font-size:30px;line-height:1.1}
+.item .who small{font-weight:700;font-size:13px}
+.item .what{flex:1}
+.item .what b{display:block;font-size:18px}
+.item .what small{color:var(--mut);display:block}
+.item .go{background:var(--ok);color:#fff}
+.item.done .go{background:transparent;color:var(--ok);border:2px solid var(--ok)}
+.secret{background:repeating-linear-gradient(45deg,#A66BFF,#A66BFF 10px,#9257f5 10px,#9257f5 20px);color:#fff;border-radius:12px;padding:10px;text-align:center;width:100%}
+.cap{background:light-dark(#FFF1CC,#3D3320);border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:15px}
+.helps{margin-top:6px;border-top:2px dashed var(--line);padding-top:10px}
+.helps div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.helps button{background:var(--bg);color:var(--ink);border:2px solid var(--line);font-size:14px}
+.five{width:100%;margin-top:10px;background:linear-gradient(90deg,var(--sun),var(--acc));color:#fff;font-size:22px;padding:16px;animation:pulse 1s infinite alternate}
+@keyframes pulse{to{transform:scale(1.03)}}
+.cancel{background:transparent;color:var(--mut);font-size:14px;text-decoration:underline}
+.empty{text-align:center;padding:30px 10px}
+.empty .big{font-size:60px}
+</style>
+<section class="card round" id="roundBox"></section>
+</div>
+
+<style>
+.tips{margin:16px 0 30px}
+.tips summary{font-weight:700;font-size:18px;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.tips ul{margin:8px 0 0;padding-inline-start:20px}
+.tips li{margin-bottom:6px}
+.log{margin-top:10px;font-size:14px;color:var(--mut)}
+</style>
+<details class="card tips">
+  <summary>💡 חוקי הזהב של הצוות</summary>
+  <ul>
+    <li><b>צנצנת אחת לכולם</b> – כל הכוכבים של כולם נכנסים לאותה צנצנת. אין מנצח ומפסיד, או שכולם מנצחים או שאף אחד.</li>
+    <li><b>קפטן מתחלף</b> – בכל סיבוב מישהו אחר הוא הקפטן. הוא מעודד, בודק שכולם סיימו ומכריז על כיף משולש. גם הקטן יכול להיות קפטן!</li>
+    <li><b>נגד השעון, לא אחד נגד השני</b> – מסיימים את כל המשימות לפני שהזמן נגמר? כולם מקבלים בונוס.</li>
+    <li><b>כוכב עזרה</b> – מי שעוזר לאח או לאחות במשימה מקבל כוכב נוסף. עזרה שווה נקודות!</li>
+    <li><b>חונך ומתלמד</b> – הגדול מלמד את הקטן איך עושים, צעד אחר צעד, והם עושים ביחד.</li>
+    <li><b>גמד סודי</b> – כל אחד מקבל בסוד אח או אחות לפנק במשהו קטן. בסוף חושפים מי היה הגמד של מי.</li>
+    <li><b>כיף משולש</b> – סיבוב נגמר רק כשכולם עושים כיף ביחד.</li>
+  </ul>
+  <div class="log" id="logBox"></div>
+</details>
+</main>
+
+<main id="settings" class="wrap" hidden>
+<style>
+#settings section{margin-top:16px}
+#settings h2{font-size:22px;margin-bottom:10px}
+.krow{display:grid;grid-template-columns:70px minmax(0,1fr) 80px 90px;gap:8px;margin-bottom:8px;align-items:center}
+.krow input[type=text]:first-child{text-align:center;font-size:24px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.row label{display:flex;flex-direction:column;font-size:14px;color:var(--mut);gap:2px}
+.chlist{list-style:none;padding:0;margin:0 0 12px}
+.chlist li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.chlist li span{flex:1}
+.chlist button{background:transparent;color:#E5484D;min-height:36px;padding:4px 10px}
+.lv{font-size:13px;padding:2px 8px;border-radius:99px;color:#fff;white-space:nowrap}
+.addf{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px}
+.addf .full{grid-column:1/-1}
+.primary{background:var(--pri);color:#fff}
+.danger{background:#E5484D;color:#fff}
+</style>
+<section class="card"><h2>👨‍👩‍👧‍👦 הילדים</h2><div id="kidsEdit"></div><p class="muted">רמת המשימות נקבעת לפי הגיל: 3+ קל, 7+ בינוני, 10+ מאתגר.</p></section>
+<section class="card"><h2>🏺 צנצנת האוצר</h2>
+  <div class="row"><label>כמה כוכבים צריך<input id="goalIn" type="number" min="5" max="500"></label><label style="flex:1">מה הפרס המשפחתי<input id="rewardIn" type="text"></label></div>
+</section>
+<section class="card"><h2>🧽 משימות אישיות</h2><ul class="chlist" id="choreList"></ul>
+  <form class="addf" id="choreForm"><input id="chEmoji" type="text" value="✨" aria-label="אימוג׳י"><input id="chText" type="text" placeholder="משימה חדשה, למשל: לסדר את הארון" required>
+  <div class="row full"><label>רמה<select id="chLevel"><option value="1">קל (3+)</option><option value="2">בינוני (7+)</option><option value="3">מאתגר (10+)</option></select></label><label>דקות<input id="chMins" type="number" min="1" max="60" value="5" style="width:80px"></label><button class="primary" style="align-self:end">הוספה</button></div></form>
+</section>
+<section class="card"><h2>🤝 משימות צוות</h2><ul class="chlist" id="teamList"></ul>
+  <form class="addf" id="teamForm"><input id="tmEmoji" type="text" value="🚀" aria-label="אימוג׳י"><input id="tmTitle" type="text" placeholder="שם המבצע" required>
+  <input class="full" id="tmR3" type="text" placeholder="תפקיד לגדול (10+)" required>
+  <input class="full" id="tmR2" type="text" placeholder="תפקיד לאמצעי (7+)" required>
+  <input class="full" id="tmR1" type="text" placeholder="תפקיד לקטן (3+)" required>
+  <div class="row full"><label>דקות<input id="tmMins" type="number" min="1" max="60" value="8" style="width:80px"></label><button class="primary" style="align-self:end">הוספה</button></div></form>
+</section>
+<section class="card" style="margin-bottom:30px"><h2>⚙️ איפוס</h2><p class="muted">מאפס כוכבים, צנצנת ויומן (המשימות והשמות נשמרים).</p><button class="danger" id="resetBtn">איפוס כוכבים</button></section>
+</main>
+
+<style>
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+.modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:40;padding:16px}
+.modal[hidden]{display:none}
+.modal .card{max-width:420px;width:100%;text-align:center;animation:pop .4s}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.modal .big{font-size:70px}
+.modal ul{list-style:none;padding:0;text-align:start}
+.modal li{padding:6px 0;border-bottom:1px solid var(--line)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:60;font-weight:700;transition:opacity .3s}
+</style>
+<div class="modal" id="modal" hidden><div class="card" id="modalCard"></div></div>
+<div class="toast" id="toast" style="opacity:0"></div>
+<canvas id="fx"></canvas>
+
+<script>
+{
+const KEY='choreWheel.v1';
+const LV={1:{name:'קל',c:'#18B67A'},2:{name:'בינוני',c:'#FFA620'},3:{name:'מאתגר',c:'#E5484D'}};
+const lvlOf=a=>a>=10?3:a>=7?2:1;
+const G=(k,m,f)=>k.gender==='f'?f:m;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+let uid=Date.now();const nid=()=>'x'+(uid++).toString(36);
+
+const C=(emoji,text,level,mins)=>({id:nid(),emoji,text,level,mins});
+const T=(emoji,title,mins,r3,r2,r1)=>({id:nid(),emoji,title,mins,roles:{3:r3,2:r2,1:r1}});
+const DEFAULT={
+  kids:[
+    {id:'k1',name:'הבכור',age:10,gender:'m',emoji:'🦁',color:'#4F8CFF',stars:0},
+    {id:'k2',name:'האמצעית',age:7,gender:'f',emoji:'🦄',color:'#FF5FA2',stars:0},
+    {id:'k3',name:'הקטן',age:3,gender:'m',emoji:'🐻',color:'#FFA620',stars:0}],
+  jar:0,goal:40,reward:'ערב סרט משפחתי עם פופקורן 🍿',
+  chores:[
+    C('🧸','לאסוף את הצעצועים לסל',1,5),C('🧦','להכניס בגדים מלוכלכים לסל הכביסה',1,3),C('👟','להביא את כל הנעליים לפינת הנעליים',1,3),
+    C('🛋️','לסדר את הכריות על הספה',1,3),C('🍽️','להביא את הצלחת שלי לכיור',1,2),C('🪴','להשקות עציץ עם כוס קטנה',1,3),
+    C('🧻','לשים מפית ליד כל כיסא',1,3),C('📚','להחזיר ספרים לסל הספרים',1,3),
+    C('🛏️','לסדר את המיטה',2,5),C('🍴','לערוך את השולחן לארוחה',2,5),C('🧺','לקפל מגבות',2,7),
+    C('🧦','להתאים זוגות גרביים מהכביסה',2,7),C('🧽','לנגב את השולחן אחרי האוכל',2,4),C('🪞','לנגב את המראה באמבטיה',2,4),
+    C('🥄','להוציא סכו״ם נקי מהמדיח ולסדר במגירה',2,5),C('📖','לסדר את מדף הספרים',2,6),
+    C('🧹','לטאטא את המטבח',3,8),C('🗑️','לרוקן את הפח ולשים שקית חדשה',3,5),C('🍽️','לרוקן את מדיח הכלים',3,8),
+    C('👕','לקפל כביסה ולסדר בארון',3,10),C('🪣','לנגב אבק מהמדפים בסלון',3,7),C('🚿','לנקות את הכיור באמבטיה',3,6),
+    C('🥗','לעזור להכין סלט לארוחת ערב',3,10),C('🧼','לשטוף את הכלים מהארוחה',3,10)],
+  team:[
+    T('🧹','מבצע סלון מבריק',10,'לטאטא את הרצפה אחרי שכולם מפנים','לקפל שמיכות ולסדר כריות','לאסוף את כל הצעצועים מהרצפה לסל'),
+    T('🍽️','מסעדת המשפחה',7,'לשים צלחות וכוסות לכל אחד','לשים סכו״ם ליד כל צלחת','לשים מפית ליד כל כיסא'),
+    T('🧺','מכבסת הגמדים',10,'לקפל חולצות ומכנסיים','להתאים זוגות גרביים','להעביר את הערימות המקופלות לחדרים'),
+    T('🛒','מחסן הקניות',7,'לסדר את המוצרים במקרר','לסדר את המוצרים בארון','להוציא מהשקיות מוצרים לא שבירים'),
+    T('👟','תחנת הכניסה',5,'לנגב את הנעליים המלוכלכות','לסדר את הנעליים בזוגות','להביא את כל הנעליים מהבית לכניסה'),
+    T('🛏️','מלון חמישה כוכבים',8,'לסדר את המיטה ולמתוח את הסדין','לסדר כריות ובובות יפה','לבדוק שאין כלום על הרצפה ולתת ציון בכוכבים'),
+    T('🪴','גננים קטנים',5,'למלא כד מים ולהשקות עציצים גבוהים','לנגב אבק מעלים גדולים','להשקות עציצים נמוכים עם כוס'),
+    T('🥗','שפים במטבח',10,'לחתוך ירקות (עם הורה)','לשטוף ירקות ולסדר בקערה','לערבב את הסלט עם כף גדולה')],
+  history:[],recent:[],buddyTurn:0,capTurn:0,lastTeam:null,round:null
+};
+const SEG=[
+  {key:'solo',short:'אישי',emoji:'🎯',color:'#4F8CFF',title:'כל אחד למשימה',sub:'כל אחד מקבל משימה שמתאימה בדיוק לגיל שלו'},
+  {key:'team',short:'צוות',emoji:'🤝',color:'#18B67A',title:'משימת צוות',sub:'מבצע אחד גדול, לכל אחד תפקיד משלו'},
+  {key:'buddy',short:'חונך',emoji:'🧸',color:'#FFA620',title:'חונך ומתלמד',sub:'שניים עושים ביחד – אחד מלמד, אחד לומד'},
+  {key:'elf',short:'גמד סודי',emoji:'🎁',color:'#A66BFF',title:'גמד סודי',sub:'כל אחד מפנק בסוד אח או אחות. ששש!'},
+  {key:'team',short:'צוות',emoji:'🤝',color:'#14A5A0',title:'משימת צוות',sub:'מבצע אחד גדול, לכל אחד תפקיד משלו'},
+  {key:'double',short:'כפול x2',emoji:'✨',color:'#FF5FA2',title:'כוכבים כפולים!',sub:'משימה אישית לכל אחד – וכל כוכב שווה כפול'}];
+const ACTS={
+  1:['לתת ל{n} חיבוק הפתעה גדול','להביא ל{n} את הנעליים','לצייר ל{n} ציור קטן','לסדר ל{n} את הבובות על המיטה'],
+  2:['להכין ל{n} פתק עם מחמאה','לסדר ל{n} את הנעליים בכניסה','לקפל ל{n} את הפיג׳מה','לסדר ל{n} את הכרית והשמיכה'],
+  3:['לסדר ל{n} את המיטה בלי שירגיש','להכין ל{n} כרטיס הפתעה','לעזור ל{n} במשימה הבאה שלו בלי שיבקש','להכין ל{n} כוס שוקו (עם הורה)']};
+
+let S;
+try{const r=localStorage.getItem(KEY);S=r?Object.assign(structuredClone(DEFAULT),JSON.parse(r)):structuredClone(DEFAULT)}catch(e){S=structuredClone(DEFAULT)}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const kid=id=>S.kids.find(k=>k.id===id)||{name:'?',emoji:'❔',color:'#999'};
+
+/* ---------- sound ---------- */
+let ac;
+function beep(f=600,d=.08,type='triangle',v=.15){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const tada=()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.25,'square',.08),i*120));
+
+/* ---------- confetti ---------- */
+const fx=$('fx'),cx=fx.getContext('2d');let parts=[],fxOn=false;
+function confetti(n=140){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  fx.width=innerWidth;fx.height=innerHeight;
+  const cols=['#FF5FA2','#FFB020','#6C4BFF','#18B67A','#4F8CFF'];
+  for(let i=0;i<n;i++)parts.push({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*14,vy:Math.random()*-12-4,r:Math.random()*6+4,c:rnd(cols),a:Math.random()*6,life:120+Math.random()*60});
+  if(!fxOn){fxOn=true;requestAnimationFrame(tick)}
+}
+function tick(){
+  cx.clearRect(0,0,fx.width,fx.height);
+  parts=parts.filter(p=>p.life-->0&&p.y<fx.height+20);
+  for(const p of parts){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()}
+  if(parts.length)requestAnimationFrame(tick);else{fxOn=false;cx.clearRect(0,0,fx.width,fx.height)}
+}
+let toastT;
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>t.style.opacity=0,2200)}
+
+/* ---------- wheel ---------- */
+function buildWheel(){
+  const n=SEG.length,R=145,c=150;let h='';
+  SEG.forEach((s,i)=>{
+    const a0=(i*360/n-90)*Math.PI/180,a1=((i+1)*360/n-90)*Math.PI/180;
+    h+=`<path d="M${c},${c} L${c+R*Math.cos(a0)},${c+R*Math.sin(a0)} A${R},${R} 0 0 1 ${c+R*Math.cos(a1)},${c+R*Math.sin(a1)} Z" fill="${s.color}" stroke="#fff" stroke-width="4"/>`;
+    const m=i*360/n+180/n;
+    h+=`<g transform="rotate(${m} ${c} ${c})"><text x="${c}" y="${c-100}" text-anchor="middle" font-size="30">${s.emoji}</text><text x="${c}" y="${c-72}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Rubik,Arial">${s.short}</text></g>`;
+  });
+  h+=`<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="#FFB020" stroke-width="8"/>`;
+  $('wheel').innerHTML=h;
+  const seen=new Set();
+  $('manual').innerHTML=SEG.filter(s=>!seen.has(s.key)&&seen.add(s.key)).map(s=>`<button data-mode="${s.key}">${s.emoji} ${s.title}</button>`).join('');
+}
+let rot=0,spinning=false;
+function spin(){
+  if(spinning||S.round)return;
+  spinning=true;$('spinBtn').disabled=true;
+  const i=Math.floor(Math.random()*SEG.length),mid=i*60+30,jit=(Math.random()-.5)*36;
+  rot=rot-(rot%360)+360*6+((360-mid)%360)+jit;
+  $('wheel').style.transform=`rotate(${rot}deg)`;
+  let t=0,gap=40;const tk=()=>{beep(900,.03,'square',.05);t+=gap;gap*=1.12;if(t<3900)setTimeout(tk,gap)};tk();
+  setTimeout(()=>{spinning=false;startRound(SEG[i].key)},4300);
+}
+
+/* ---------- round generation ---------- */
+function pickChore(level,used){
+  let pool=S.chores.filter(c=>c.level<=level&&!used.has(c.id));
+  if(!pool.length)pool=S.chores.filter(c=>c.level<=level);
+  if(!pool.length)return C('🧸','לאסוף צעצועים לסל',1,5);
+  const w=pool.map(c=>(c.level===level?3:1)*(S.recent.includes(c.id)?.15:1));
+  let r=Math.random()*w.reduce((a,b)=>a+b,0);
+  const ch=pool.find((c,i)=>(r-=w[i])<=0)||pool[0];
+  used.add(ch.id);S.recent=[ch.id,...S.recent.filter(x=>x!==ch.id)].slice(0,8);
+  return ch;
+}
+function startRound(mode){
+  const kids=S.kids;
+  if(kids.length<2&&mode!=='solo'&&mode!=='double')mode='solo';
+  if(mode==='team'&&!S.team.length)mode='solo';
+  const seg=SEG.find(s=>s.key===mode);
+  const cap=kids[S.capTurn%kids.length];S.capTurn++;
+  const r={mode,title:seg.emoji+' '+seg.title,sub:seg.sub,items:[],minutes:3,startedAt:null,mult:1,bonus:0,capId:cap.id,helps:0};
+  const used=new Set();
+  const solo=k=>{const c=pickChore(lvlOf(k.age),used);r.items.push({kids:[k.id],emoji:c.emoji,text:c.text,stars:c.level});r.minutes=Math.max(r.minutes,c.mins)};
+  if(mode==='solo'||mode==='double'){kids.forEach(solo);if(mode==='double')r.mult=2}
+  else if(mode==='team'){
+    let pool=S.team.filter(t=>t.id!==S.lastTeam);if(!pool.length)pool=S.team;
+    const m=rnd(pool);S.lastTeam=m.id;
+    r.title=m.emoji+' '+m.title;r.sub='משימת צוות! כל אחד מקבל תפקיד, והמבצע מצליח רק אם כולם מסיימים';
+    kids.forEach(k=>r.items.push({kids:[k.id],emoji:m.emoji,text:m.roles[lvlOf(k.age)],stars:2}));
+    r.minutes=m.mins;r.bonus=3;
+  }
+  else if(mode==='buddy'){
+    const s=[...kids].sort((a,b)=>b.age-a.age),pairs=[];
+    for(let i=0;i<s.length;i++)for(let j=i+1;j<s.length;j++)pairs.push([s[i],s[j]]);
+    const order=pairs.sort((a,b)=>(b[0].age-b[1].age)-(a[0].age-a[1].age));
+    const [big,small]=order[S.buddyTurn%order.length];S.buddyTurn++;
+    const c=pickChore(lvlOf(big.age),used);
+    r.items.push({kids:[big.id,small.id],emoji:c.emoji,text:'ביחד: '+c.text,note:`${big.name} ${G(big,'מלמד','מלמדת')} את ${small.name} – צעד אחר צעד, ונותנים ${G(small,'לו','לה')} לעשות לבד כמה שיותר`,stars:c.level+1});
+    r.minutes=c.mins+2;
+    kids.filter(k=>k!==big&&k!==small).forEach(solo);
+  }
+  else if(mode==='elf'){
+    const o=[...kids].sort(()=>Math.random()-.5);
+    o.forEach((k,i)=>{const to=o[(i+1)%o.length],lv=lvlOf(k.age);
+      const acts=[].concat(...[1,2,3].filter(l=>l<=lv).map(l=>ACTS[l]));
+      let t=rnd(acts).replace('{n}',to.name);if(to.gender==='f')t=t.replace('שלו ','שלה ').replace('שירגיש','שתרגיש').replace('שיבקש','שתבקש');
+      r.items.push({kids:[k.id],emoji:'🎁',text:t,stars:2,secret:true,to:to.id,note:lv===1?'הורה לוחש את המשימה באוזן 🤫':''});
+    });
+    r.minutes=10;r.bonus=2;
+  }
+  r.items.forEach(it=>{it.done=false;it.shown=false});
+  S.round=r;save();render();
+  document.getElementById('roundBox').scrollIntoView({behavior:'smooth',block:'start'});
+  beep(784,.2,'square',.08);
+}
+
+/* ---------- rendering ---------- */
+function renderTop(){
+  const pct=Math.min(100,Math.round(S.jar/S.goal*100));
+  $('jarBox').innerHTML=`<div class="pot">🏺</div><div class="info"><h3>צנצנת האוצר המשפחתית</h3><div class="bar"><i style="width:${pct}%"></i></div>
+  <small><b>${S.jar}</b> מתוך ${S.goal} ⭐ · הפרס: ${esc(S.reward)}</small>
+  ${S.jar>=S.goal?`<div class="unlock"><b>🎉 הצלחתם ביחד! פתחתם: ${esc(S.reward)}</b><button id="claimBtn">קיבלנו! צנצנת חדשה</button></div>`:''}</div>`;
+  const cap=S.round?.capId;
+  $('kidsRow').innerHTML=S.kids.map(k=>`<div class="kid" style="--c:${esc(k.color)}">${cap===k.id?'<span class="crown" title="קפטן">👑</span>':''}<div class="av">${esc(k.emoji)}</div><b>${esc(k.name)}</b><small>גיל ${+k.age} · ${LV[lvlOf(k.age)].name}</small><br><small>תרם${G(k,'','ה')} ${k.stars} ⭐</small></div>`).join('');
+}
+function fmt(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function timerHtml(r){
+  if(!r.startedAt)return `<div class="timer"><span class="t">${fmt(r.minutes*60)}</span><button id="startT">▶ מתחילים! נגד השעון</button></div>`;
+  const left=r.minutes*60-(Date.now()-r.startedAt)/1000;
+  return `<div class="timer"><span class="t ${left<=30?'late':''}" id="tVal">${left>0?fmt(left):'⏰ 0:00'}</span><span class="muted" id="tMsg">${left>0?'מסיימים לפני הזמן = +3 ⭐ לצנצנת':'הזמן נגמר – אבל עדיין אפשר לסיים!'}</span></div>`;
+}
+function renderRound(){
+  const r=S.round,box=$('roundBox');
+  $('spinBtn').disabled=!!r||spinning;
+  $('spinBtn').textContent=r?'קודם מסיימים את הסיבוב 😉':'סובבו את הגלגל!';
+  if(!r){box.innerHTML=`<div class="empty"><div class="big">🎡</div><h2>מי מוכן למשימה?</h2><p class="muted">סובבו את הגלגל כדי לגלות מה עושים עכשיו. כל כוכב נכנס לצנצנת המשותפת!</p></div>`;return}
+  const cap=kid(r.capId),all=r.items.every(i=>i.done);
+  box.innerHTML=`<h2>${esc(r.title)}</h2><p class="sub">${esc(r.sub)}${r.mult>1?' · <b>כל כוכב x2!</b>':''}</p>
+  ${timerHtml(r)}
+  <div class="cap">👑 <b>${esc(cap.name)}</b> ${G(cap,'הקפטן','הקפטנית')} של הסיבוב: ${G(cap,'מעודד','מעודדת')} את כולם, ${G(cap,'בודק','בודקת')} שכולם סיימו, ${G(cap,'ומכריז','ומכריזה')} על כיף משולש!</div>
+  ${r.items.map((it,i)=>{
+    const ks=it.kids.map(kid);
+    const body=it.secret&&!it.shown&&!it.done
+      ?`<button class="secret" data-reveal="${i}">🤫 רק ${esc(ks[0].name)} ${G(ks[0],'מסתכל','מסתכלת')}! לחצו לגלות</button>`
+      :`<div class="what"><b>${esc(it.emoji)} ${esc(it.text)}</b>${it.note?`<small>${esc(it.note)}</small>`:''}<small>${'⭐'.repeat(Math.min(it.stars*r.mult,8))}</small></div>
+        <button class="go" data-done="${i}">${it.done?'✓ בוצע':'סיימתי!'}</button>`;
+    return `<div class="item ${it.done?'done':''}"><div class="who">${ks.map(k=>`<span>${esc(k.emoji)}</span><small style="color:${esc(k.color)}">${esc(k.name)}</small>`).join('')}</div>${body}</div>`}).join('')}
+  ${all?`<button class="five" id="fiveBtn">✋ כיף משולש! כולם ביחד</button>`:`<div class="helps"><span class="muted">🤝 מישהו עזר לאח או לאחות? כוכב עזרה:</span><div>${S.kids.map(k=>`<button data-help="${k.id}">${esc(k.emoji)} ${esc(k.name)} ${G(k,'עזר','עזרה')}</button>`).join('')}</div></div>`}
+  <div style="text-align:center"><button class="cancel" id="cancelBtn">ביטול הסיבוב</button></div>`;
+}
+function renderLog(){
+  $('logBox').innerHTML=S.history.length?'<b>📜 סיבובים אחרונים:</b><br>'+S.history.slice(0,6).map(h=>`${esc(h.date)} · ${esc(h.title)} · +${h.total} ⭐`).join('<br>'):'';
+}
+function render(){renderTop();renderRound();renderLog()}
+
+/* ---------- actions ---------- */
+function finishRound(){
+  const r=S.round;if(!r)return;
+  const lines=[];let total=0;
+  S.kids.forEach(k=>{let e=0;r.items.forEach(it=>{if(it.kids.includes(k.id))e+=it.stars*r.mult});k.stars+=e;total+=e;if(e)lines.push(`${esc(k.emoji)} ${esc(k.name)}: +${e} ⭐`)});
+  if(r.bonus){total+=r.bonus;lines.push(`🤝 בונוס שיתוף פעולה: +${r.bonus} ⭐`)}
+  if(r.startedAt&&Date.now()-r.startedAt<=r.minutes*60000){total+=3;lines.push('⏱️ ניצחתם את השעון: +3 ⭐')}
+  if(r.helps)lines.push(`💛 כוכבי עזרה בסיבוב: ${r.helps}`);
+  const before=S.jar;S.jar+=total;
+  S.history.unshift({date:new Date().toLocaleDateString('he-IL'),title:r.title,total:total+r.helps});S.history=S.history.slice(0,30);
+  let elf='';
+  if(r.mode==='elf')elf='<p><b>🎁 חשיפת הגמדים:</b><br>'+r.items.map(it=>`${esc(kid(it.kids[0]).name)} ${G(kid(it.kids[0]),'היה הגמד','הייתה הגמדה')} של ${esc(kid(it.to).name)}`).join('<br>')+'</p>';
+  S.round=null;save();render();
+  const unlocked=before<S.goal&&S.jar>=S.goal;
+  $('modalCard').innerHTML=`<div class="big">${unlocked?'🏆':'🙌'}</div><h2>${unlocked?'פתחתם את האוצר!':'כל הכבוד צוות!'}</h2>
+    <ul>${lines.map(l=>`<li>${l}</li>`).join('')}</ul>${elf}
+    <p><b>סה״כ לצנצנת: +${total} ⭐</b>${unlocked?`<br>🎉 הפרס: ${esc(S.reward)}`:''}</p>
+    <button class="spin" id="closeModal">יאללה!</button>`;
+  $('modal').hidden=false;tada();confetti(unlocked?300:150);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const r=S.round;
+  if(b.id==='spinBtn')spin();
+  else if(b.dataset.mode){if(!r&&!spinning)startRound(b.dataset.mode);else toast('קודם מסיימים את הסיבוב הנוכחי')}
+  else if(b.id==='startT'){r.startedAt=Date.now();save();renderRound();beep(660,.15);}
+  else if(b.dataset.reveal){r.items[b.dataset.reveal].shown=true;save();renderRound()}
+  else if(b.dataset.done){const it=r.items[b.dataset.done];it.done=!it.done;save();renderRound();if(it.done){beep(880,.12);beep(1320,.18);confetti(30)}}
+  else if(b.dataset.help){const k=kid(b.dataset.help);k.stars++;S.jar++;r.helps++;save();renderTop();toast(`💛 כוכב עזרה ל${k.name}!`);beep(1046,.15)}
+  else if(b.id==='fiveBtn')finishRound();
+  else if(b.id==='cancelBtn'){S.round=null;save();render()}
+  else if(b.id==='closeModal')$('modal').hidden=true;
+  else if(b.id==='claimBtn'){S.jar=Math.max(0,S.jar-S.goal);save();render();confetti(200);toast('צנצנת חדשה – מתחילים לאסוף!')}
+  else if(b.id==='tabGame'||b.id==='tabSet'){const set=b.id==='tabSet';$('game').hidden=set;$('settings').hidden=!set;$('tabGame').setAttribute('aria-pressed',!set);$('tabSet').setAttribute('aria-pressed',set);if(set)renderSettings();else render()}
+  else if(b.dataset.delc){S.chores=S.chores.filter(c=>c.id!==b.dataset.delc);save();renderSettings()}
+  else if(b.dataset.delt){S.team=S.team.filter(c=>c.id!==b.dataset.delt);save();renderSettings()}
+  else if(b.id==='resetBtn'){
+    if(b.dataset.sure){S.kids.forEach(k=>k.stars=0);S.jar=0;S.history=[];S.round=null;save();b.textContent='אופס ✓';delete b.dataset.sure;render()}
+    else{b.dataset.sure=1;b.textContent='בטוחים? לחצו שוב'}
+  }
+});
+setInterval(()=>{const r=S.round;if(!r||!r.startedAt||!$('tVal'))return;const left=r.minutes*60-(Date.now()-r.startedAt)/1000;
+  $('tVal').textContent=left>0?fmt(left):'⏰ 0:00';$('tVal').classList.toggle('late',left<=30);
+  if(left<=0)$('tMsg').textContent='הזמן נגמר – אבל עדיין אפשר לסיים!';},500);
+
+/* ---------- settings ---------- */
+function renderSettings(){
+  $('kidsEdit').innerHTML=S.kids.map((k,i)=>`<div class="krow"><input type="text" id="ke${i}" value="${esc(k.emoji)}" aria-label="אימוג׳י"><input type="text" id="kn${i}" value="${esc(k.name)}" aria-label="שם"><input type="number" id="ka${i}" min="2" max="18" value="${+k.age}" aria-label="גיל"><select id="kg${i}" aria-label="מין"><option value="m" ${k.gender==='m'?'selected':''}>בן</option><option value="f" ${k.gender==='f'?'selected':''}>בת</option></select></div>`).join('');
+  $('goalIn').value=S.goal;$('rewardIn').value=S.reward;
+  $('choreList').innerHTML=[3,2,1].map(l=>S.chores.filter(c=>c.level===l).map(c=>`<li><span>${esc(c.emoji)} ${esc(c.text)} <small class="muted">· ${+c.mins} דק׳</small></span><b class="lv" style="background:${LV[l].c}">${LV[l].name}</b><button data-delc="${c.id}" aria-label="מחיקה">✕</button></li>`).join('')).join('');
+  $('teamList').innerHTML=S.team.map(t=>`<li><span><b>${esc(t.emoji)} ${esc(t.title)}</b><br><small class="muted">10+: ${esc(t.roles[3])} · 7+: ${esc(t.roles[2])} · 3+: ${esc(t.roles[1])}</small></span><button data-delt="${t.id}" aria-label="מחיקה">✕</button></li>`).join('');
+}
+$('settings').addEventListener('input',e=>{
+  const m=e.target.id.match(/^k([enag])(\d+)$/);
+  if(m){const k=S.kids[+m[2]],v=e.target.value;if(m[1]==='e')k.emoji=v;if(m[1]==='n')k.name=v;if(m[1]==='a')k.age=Math.max(2,+v||2);save();return}
+  if(e.target.id==='goalIn'){S.goal=Math.max(5,+e.target.value||5);save()}
+  if(e.target.id==='rewardIn'){S.reward=e.target.value;save()}
+});
+$('settings').addEventListener('change',e=>{const m=e.target.id.match(/^kg(\d+)$/);if(m){S.kids[+m[1]].gender=e.target.value;save()}});
+$('choreForm').addEventListener('submit',e=>{e.preventDefault();const t=$('chText').value.trim();if(!t)return;
+  S.chores.push(C($('chEmoji').value||'✨',t,+$('chLevel').value,Math.max(1,+$('chMins').value||5)));$('chText').value='';save();renderSettings();toast('נוספה משימה ✓')});
+$('teamForm').addEventListener('submit',e=>{e.preventDefault();
+  S.team.push(T($('tmEmoji').value||'🚀',$('tmTitle').value.trim(),Math.max(1,+$('tmMins').value||8),$('tmR3').value.trim(),$('tmR2').value.trim(),$('tmR1').value.trim()));
+  ['tmTitle','tmR3','tmR2','tmR1'].forEach(i=>$(i).value='');save();renderSettings();toast('נוסף מבצע צוות ✓')});
+
+buildWheel();render();
+}
+</script>
+</body>
+</html>
